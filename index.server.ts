@@ -229,7 +229,7 @@ export default function contribute(server: PluginServerContext) {
   server.handle(uiExamplesRpc, ({ components }) => examplesReport(components));
 
   server.handle(galleryListRpc, async () => ({ names: await listGallery() }));
-  server.handle(galleryGetRpc, async ({ name }) => ({ source: await readGallerySpec(name) }));
+  server.handle(galleryGetRpc, async ({ name, locale }) => ({ source: await readGallerySpec(name, locale) }));
   server.handle(galleryDataRpc, ({ path, raw }) => loadGalleryFile(path, { raw }));
   server.handle(galleryImageRpc, ({ path }) => loadGalleryImage(path));
   server.handle(galleryAudioRpc, ({ path }) => loadGalleryAudio(path));
@@ -265,12 +265,12 @@ export default function contribute(server: PluginServerContext) {
   );
 
   let demoSeq = 0;
-  server.handle(appendDemoRpc, async ({ agentId, component }, { paseo }) => {
-    let code = DEFAULT_DEMO_SPEC;
+  server.handle(appendDemoRpc, async ({ agentId, component, locale }, { paseo }) => {
+    let code = locale === "ru" ? await readGallerySpec("Choice", locale).catch(() => DEFAULT_DEMO_SPEC) : DEFAULT_DEMO_SPEC;
     let name = "Estimate";
     if (component && component.trim() !== "") {
       try {
-        code = await readGallerySpec(component.trim());
+        code = await readGallerySpec(component.trim(), locale);
         name = component.trim();
       } catch {
         // Fall back to default demo spec if the named gallery file doesn't exist

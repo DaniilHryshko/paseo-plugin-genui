@@ -354,5 +354,7 @@ export const RU: Readonly<Record<string, string | readonly [string, string, stri
   "Extra folders": "Дополнительные папки",
   "Comma-separated folders, besides the workspace, thread storage and /tmp, that Load, Snippet and Image can read.":
     "Папки через запятую, из которых могут читать Load, Snippet и Image, кроме рабочей папки, временного хранилища и /tmp.",
+  "The agent writes a short ui block in its reply and the plugin draws it in the chat as live controls. Below is every component it can use. Press Source under an example to see what the agent wrote. Buttons here send nothing.":
+    "Агент пишет в ответе короткий блок ui, а плагин рисует его в чате живыми элементами. Ниже все компоненты, которые он может использовать. Нажмите «Исходник» под примером, чтобы увидеть, что написал агент. Кнопки здесь ничего не отправляют.",
   "Apply folder changes": "Применить изменения папок",
 };

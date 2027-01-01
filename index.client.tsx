@@ -1,4 +1,4 @@
-import { chooseLocale, setLocale, tr } from "./shared/i18n";
+import { chooseLocale, getLocale, setLocale, tr } from "./shared/i18n";
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import React from "react";
 import { buildFullInstructions } from "./shared/instructions";
@@ -122,6 +122,7 @@ export default function contribute(client: PluginClientContext) {
     async onSubmit({ args, rpc, agent }) {
       await rpc(appendDemoRpc, {
         agentId: agent.id,
+        locale: getLocale(),
         ...(args.trim() ? { component: args.trim() } : {}),
       });
     },
@@ -166,7 +167,7 @@ export default function contribute(client: PluginClientContext) {
     keywords: ["genui", "demo", "ui"],
     context: "agent",
     async onSelect({ rpc, agent }) {
-      await rpc(appendDemoRpc, { agentId: agent.id });
+      await rpc(appendDemoRpc, { agentId: agent.id, locale: getLocale() });
     },
   });
 

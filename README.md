@@ -18,7 +18,7 @@ Ported from [ComicBit/bb-plugin-genui](https://github.com/ComicBit/bb-plugin-gen
 
 Fork of [anh-chu/paseo-plugin-genui](https://github.com/anh-chu/paseo-plugin-genui) 0.4.1 with these changes:
 
-- The interface is in Russian when the Paseo app is. Diagnostics, the Markdown fallback and messages to agents stay English.
+- The interface is in Russian when the Paseo app is. Diagnostics, the Markdown fallback and messages to agents stay English. The gallery then shows Russian examples from `gallery/ru` and explains each component.
 - `Load`, `Snippet` and `Image` find files by relative path in chats without a project on Paseo 0.23.
 - `Changes`, `Commits`, `PullRequest` and `Environments` say so when the chat's folder is unknown, instead of showing sample data.
 - A failed load is retried after 2, 10 and 30 seconds, and `File` opens `$BB_THREAD_STORAGE` paths.

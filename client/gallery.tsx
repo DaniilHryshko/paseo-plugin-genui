@@ -1,4 +1,5 @@
-import { tr } from "../shared/i18n";
+import { getLocale, tr } from "../shared/i18n";
+import { GALLERY_RU, type ComponentGuide } from "../shared/gallery-ru";
 import type { PluginTheme } from "@getpaseo/plugin";
 import {
   useRpc,
@@ -33,6 +34,28 @@ Card("Interactive Pricing Calculator", [
   ]),
   Button("Select " + $plan + " (" + $seats + " seats)", Send("Selected " + $plan + " with " + $seats + " seats"), variant: "primary")
 ])`;
+
+const PLAYGROUND_SPEC_RU = `$seats = 12
+$plan = "Про"
+price = $plan == "Про" ? 29 : 12
+Card("Калькулятор тарифа", [
+  Row([Choice($plan, ["Базовый", "Про"]), Slider($seats, 1, 50, label: "Мест")]),
+  Row([
+    Metric("За место", "$" + fmt(price)),
+    Metric("Итого в месяц", "$" + fmt(price * $seats), tone: "good")
+  ]),
+  Button("Выбрать «" + $plan + "», мест: " + $seats, Send("Выбираю «" + $plan + "», мест: " + $seats), variant: "primary")
+])`;
+
+/** The Russian explanation of a component; null when the gallery is in English. */
+function guideFor(name: ComponentName): ComponentGuide | null {
+  return getLocale() === "ru" ? GALLERY_RU[name] : null;
+}
+
+function searchText(name: ComponentName): string {
+  const guide = guideFor(name);
+  return guide ? `${tr(COMPONENTS[name].group)} ${guide.title} ${guide.what} ${guide.when}` : "";
+}
 
 function isComponent(name: string): name is ComponentName {
   return Object.hasOwn(COMPONENTS, name);
@@ -107,7 +130,7 @@ function GalleryBody({
   );
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<"browse" | "playground">("browse");
-  const [playgroundCode, setPlaygroundCode] = useState(PLAYGROUND_SPEC);
+  const [playgroundCode, setPlaygroundCode] = useState(() => (getLocale() === "ru" ? PLAYGROUND_SPEC_RU : PLAYGROUND_SPEC));
 
   useEffect(() => {
     let live = true;
@@ -131,7 +154,7 @@ function GalleryBody({
 
   const searchResults = useMemo(() => {
     if (!query.trim()) return null;
-    return searchComponents(query, byComponent).map((m) => m.name);
+    return searchComponents(query, byComponent, searchText).map((m) => m.name);
   }, [byComponent, query]);
 
   const visibleComponents: ComponentName[] = useMemo(() => {
@@ -198,6 +221,10 @@ function GalleryBody({
           })}
         </View>
       </View>
+
+      <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13, lineHeight: 19 }}>
+        {tr("The agent writes a short ui block in its reply and the plugin draws it in the chat as live controls. Below is every component it can use. Press Source under an example to see what the agent wrote. Buttons here send nothing.")}
+      </Text>
 
       {mode === "playground" ? (
         <View style={{ gap: 12 }}>
@@ -366,13 +393,21 @@ function GalleryComponentSection({
   send(text: string): Promise<void>;
 }) {
   const [expandedAll, setExpandedAll] = useState(false);
+  const guide = guideFor(name);
   const shownFiles = expandedAll ? files : files.slice(0, 1);
 
   return (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: theme.colors.foreground, fontSize: 15, fontWeight: "700" }}>{name}</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 15, fontWeight: "700" }}>
+            {guide ? `${name} · ${guide.title}` : name}
+          </Text>
+          {guide ? (
+            <Text selectable style={{ color: theme.colors.foreground, fontSize: 13, lineHeight: 19 }}>
+              {guide.what} <Text style={{ color: theme.colors.foregroundMuted }}>Когда нужен: {guide.when}</Text>
+            </Text>
+          ) : null}
           <Text
             selectable
             style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontFamily: monoFont }}
@@ -423,7 +458,7 @@ function GalleryExampleCard({
 
   useEffect(() => {
     let live = true;
-    void getSpec({ name: file }).then((res) => {
+    void getSpec({ name: file, locale: getLocale() }).then((res) => {
       if (live) setSource(res.source);
     });
     return () => {

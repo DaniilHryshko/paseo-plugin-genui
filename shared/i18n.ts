@@ -17,6 +17,10 @@ export function setLocale(locale: Locale): void {
   current = locale;
 }
 
+export function getLocale(): Locale {
+  return current;
+}
+
 /** The plugin's locale for the one the app reports. Anything but Russian is English. */
 export function chooseLocale(reported: string | null | undefined): Locale {
   return /^ru(\b|-|_)/i.test(reported ?? "") ? "ru" : "en";

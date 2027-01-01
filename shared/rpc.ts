@@ -103,9 +103,12 @@ export const galleryListRpc = defineRpc({
   output: z.object({ names: z.array(z.string()) }),
 });
 
+/** The language of a gallery example; English when the client sends none. */
+const localeSchema = z.enum(["en", "ru"]).optional();
+
 export const galleryGetRpc = defineRpc({
   name: "genui.gallery_get",
-  input: z.object({ name: z.string().min(1).max(200) }),
+  input: z.object({ name: z.string().min(1).max(200), locale: localeSchema }),
   output: z.object({ source: z.string() }),
 });
 
@@ -231,6 +234,7 @@ export const appendDemoRpc = defineRpc({
   input: z.object({
     agentId: agentIdSchema,
     component: z.string().max(80).optional(),
+    locale: localeSchema,
   }),
   output: z.object({ appended: z.boolean(), name: z.string() }),
 });

@@ -41,12 +41,14 @@ const RANK: Record<MatchKind, number> = { prefix: 0, name: 1, group: 2, detail: 
  * The components a query finds, best first: the name starts with it, then
  * contains it, then the group starts with it, then the summary or one of the
  * component's example variants ("funnel" for Chart-funnel.ui) contains it;
- * gallery order within each kind. Case is ignored. A blank query finds
+ * gallery order within each kind. `describe` adds
+ * the text the gallery shows in another language. Case is ignored. A blank query finds
  * nothing: the caller shows everything, unfiltered.
  */
 export function searchComponents(
   query: string,
   variants: ReadonlyMap<ComponentName, readonly string[]> = new Map(),
+  describe: (name: ComponentName) => string = () => "",
 ): ComponentMatch[] {
   const needle = query.trim().toLowerCase();
   if (needle === "") return [];
@@ -60,6 +62,7 @@ export function searchComponents(
     else if (spec.group.toLowerCase().startsWith(needle)) kind = "group";
     else if (
       spec.summary?.toLowerCase().includes(needle) ||
+      describe(name).toLowerCase().includes(needle) ||
       (variants.get(name) ?? []).some((variant) => variant.toLowerCase().includes(needle))
     ) {
       kind = "detail";

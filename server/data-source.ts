@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 import { collectLoads, compile, parseDataFile, type LoadedData } from "../shared/core";
 import { COMPONENTS, componentSignature, type ComponentName } from "../shared/core/catalog";
+import type { Locale } from "../shared/i18n";
 import { imageSize } from "./web/image";
 import { projectlessCwd } from "./workspace-folder";
 
@@ -405,9 +406,14 @@ export async function listGallery(): Promise<string[]> {
     .sort((a, b) => a.localeCompare(b));
 }
 
-export async function readGallerySpec(name: string): Promise<string> {
+/** An example's source: its Russian version when asked for and present, English otherwise. */
+export async function readGallerySpec(name: string, locale: Locale = "en"): Promise<string> {
   const normalized = name.endsWith(".ui") ? name : `${name}.ui`;
   if (!GALLERY_SPEC.test(normalized)) throw new Error(`not a gallery spec: ${name}`);
+  if (locale !== "en") {
+    const translated = await readFile(path.join(galleryDir(), locale, normalized), "utf8").catch(() => null);
+    if (translated !== null) return translated;
+  }
   return readFile(path.join(galleryDir(), normalized), "utf8");
 }
 
