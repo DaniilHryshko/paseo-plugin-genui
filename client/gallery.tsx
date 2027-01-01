@@ -1,3 +1,4 @@
+import { tr } from "../shared/i18n";
 import type { PluginTheme } from "@getpaseo/plugin";
 import {
   useRpc,
@@ -48,7 +49,7 @@ export function GallerySidebarItem({ currentScreen, openScreen }: PluginSidebarI
   return (
     <SidebarRow
       icon="LayoutGrid"
-      label="Gen-UI Gallery"
+      label={tr("Gen-UI Gallery")}
       active={currentScreen?.screenId === "gallery"}
       onPress={() => openScreen({ screenId: "gallery" })}
     />
@@ -142,7 +143,7 @@ function GalleryBody({
   const toast = useToast();
   const sendPreview = useCallback(
     async (msg: string) => {
-      toast.show(`Would send: ${msg}`, { variant: "info" });
+      toast.show(tr("Would send: {text}", { text: msg }), { variant: "info" });
     },
     [toast],
   );
@@ -162,10 +163,10 @@ function GalleryBody({
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
         <View style={{ gap: 2, flex: 1 }}>
           <Text style={{ color: theme.colors.foreground, fontSize: compact ? 18 : 22, fontWeight: "700" }}>
-            Generative UI Gallery
+            {tr("Generative UI Gallery")}
           </Text>
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>
-            {COMPONENT_COUNT} components in 10 groups · {files.length} live examples
+            {tr("{n} components in 10 groups · {files} live examples", { n: COMPONENT_COUNT, files: files.length })}
           </Text>
         </View>
         <View style={{ flexDirection: "row", gap: 6 }}>
@@ -190,7 +191,7 @@ function GalleryBody({
                     textTransform: "capitalize",
                   }}
                 >
-                  {tab}
+                  {tr(tab)}
                 </Text>
               </Pressable>
             );
@@ -201,7 +202,7 @@ function GalleryBody({
       {mode === "playground" ? (
         <View style={{ gap: 12 }}>
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>
-            Edit the ```ui spec below and interact with the live preview:
+            {tr("Edit the ```ui spec below and interact with the live preview:")}
           </Text>
           <TextInput
             multiline
@@ -242,7 +243,7 @@ function GalleryBody({
                 setQuery(txt);
                 if (txt.trim()) setSelectedComponent(null);
               }}
-              placeholder={`Search ${COMPONENT_COUNT} components (e.g. Chart, Diagram, Map, Decision, Kanban)…`}
+              placeholder={tr("Search {n} components (e.g. Chart, Diagram, Map, Decision, Kanban)…", { n: COMPONENT_COUNT })}
               placeholderTextColor={theme.colors.foregroundMuted}
               style={{
                 borderRadius: 8,
@@ -284,7 +285,7 @@ function GalleryBody({
                           fontWeight: active ? "600" : "400",
                         }}
                       >
-                        {group} ({componentsIn(group).length})
+                        {tr(group)} ({componentsIn(group).length})
                       </Text>
                     </Pressable>
                   );
@@ -382,7 +383,7 @@ function GalleryComponentSection({
         {files.length > 1 ? (
           <Pressable onPress={() => setExpandedAll((e) => !e)}>
             <Text style={{ color: theme.colors.accent, fontSize: 12 }}>
-              {expandedAll ? "Show primary example" : `Show all ${files.length} examples`}
+              {expandedAll ? tr("Show primary example") : tr("Show all {n} examples", { n: files.length })}
             </Text>
           </Pressable>
         ) : null}
@@ -441,7 +442,7 @@ function GalleryExampleCard({
           borderColor: theme.colors.border,
         }}
       >
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Loading {file}…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Loading {name}…", { name: file })}</Text>
       </View>
     );
   }

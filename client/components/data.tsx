@@ -1,3 +1,4 @@
+import { tr, trn } from "../../shared/i18n";
 import { Icon, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { ScrollView } from "../host-scroll";
 import { InlineMarkdown } from "../markdown";
@@ -166,7 +167,7 @@ function parseChartSeries(raw: unknown): ParsedSeries[] {
   if (Array.isArray(raw)) {
     return [
       {
-        name: "Value",
+        name: tr("Value"),
         values: raw.map((v) => finiteNumber(v)),
         tone: "info",
       },
@@ -215,7 +216,7 @@ export function Chart({ props }: { props: Props }) {
   if (chartType === "funnel") {
     const stages = funnelStages(labels, series[0].values);
     if (stages.length === 0) {
-      return <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>No positive values</Text>;
+      return <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("No positive values")}</Text>;
     }
     return (
       <View style={{ gap: 8 }}>
@@ -453,7 +454,7 @@ export function Gauge({ props }: { props: Props }) {
       }}
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{label ?? "Gauge"}</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{label ?? tr("Gauge")}</Text>
         <Text style={{ color, fontSize: 18, fontWeight: "700" }}>
           {formatNumber(value)} <Text style={{ fontSize: 11, fontWeight: "400" }}>/ {formatNumber(max)}</Text>
         </Text>
@@ -672,7 +673,7 @@ export function Calendar({ props }: { props: Props }) {
       </View>
       {compact ? (
         agenda.length === 0 ? (
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>No events this month</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>{tr("No events this month")}</Text>
         ) : (
           agenda.map((entry) => (
             <View key={entry.key} style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
@@ -744,11 +745,11 @@ export function CalendarHeatmap({ props }: { props: Props }) {
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "500" }}>
-          {label ?? "Activity"}
+          {label ?? tr("Activity")}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
-          {formatNumber(stats.total)} total · {stats.active} active days
-          {stats.peak ? ` · peak ${formatNumber(stats.peak.value)} (${dayLabel(stats.peak.day)})` : ""}
+          {tr("{n} total", { n: formatNumber(stats.total) })} · {trn(stats.active, "{n} active day", "{n} active days")}
+          {stats.peak ? ` · ${tr("peak {value} ({day})", { value: formatNumber(stats.peak.value), day: dayLabel(stats.peak.day) })}` : ""}
         </Text>
       </View>
       <ScrollView horizontal nestedScrollEnabled style={{ width: "100%", minWidth: 0 }}>
@@ -898,8 +899,8 @@ export function Code({ props }: { props: Props }) {
         <Pressable
           onPress={() => {
             void copyText(code).then(
-              () => toast.show("Copied", { variant: "success" }),
-              () => toast.error("Could not copy"),
+              () => toast.show(tr("Copied"), { variant: "success" }),
+              () => toast.error(tr("Could not copy")),
             );
           }}
         >
@@ -964,7 +965,7 @@ export function Snippet({ props }: { props: Props }) {
                 fontSize: 12,
               }}
             >
-              {error ?? "Loading…"}
+              {error === null ? tr("Loading…") : tr(error)}
             </Text>
           ) : null}
           {(error !== null || pending ? [] : lines).map((line, idx) => (

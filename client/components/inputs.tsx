@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ScrollView } from "../host-scroll";
 import { InlineMarkdown } from "../markdown";
@@ -440,11 +441,11 @@ export function Select({ props }: { props: Props }) {
             "select",
             {
               value: selected < 0 ? "" : String(selected),
-              "aria-label": label ?? "Select",
+              "aria-label": label ?? tr("Select"),
               onChange: (e: { target: { value: string } }) => pick(Number(e.target.value)),
               style: { flex: 1, minHeight: 44, border: 0, background: "transparent", color: theme.colors.foreground, fontSize: 14 },
             },
-            selected < 0 ? React.createElement("option", { key: "none", value: "", disabled: true }, "Select…") : null,
+            selected < 0 ? React.createElement("option", { key: "none", value: "", disabled: true }, tr("Select…")) : null,
             options.map((opt, idx) => React.createElement("option", { key: idx, value: String(idx) }, itemText(opt))),
           )}
         </View>
@@ -455,7 +456,7 @@ export function Select({ props }: { props: Props }) {
   const show = () => {
     if (platform === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...options.map(itemText), "Cancel"], cancelButtonIndex: options.length },
+        { options: [...options.map(itemText), tr("Cancel")], cancelButtonIndex: options.length },
         pick,
       );
     } else {
@@ -465,16 +466,16 @@ export function Select({ props }: { props: Props }) {
   return (
     <View style={{ gap: 6 }}>
       <FieldLabel label={label} />
-      <Pressable accessibilityRole="button" accessibilityLabel={label ?? "Select"} onPress={show} style={box}>
+      <Pressable accessibilityRole="button" accessibilityLabel={label ?? tr("Select")} onPress={show} style={box}>
         <Text numberOfLines={1} style={valueStyle}>
-          {selected < 0 ? "Select…" : itemText(options[selected]!)}
+          {selected < 0 ? tr("Select…") : itemText(options[selected]!)}
         </Text>
         <Icon name="ChevronDown" size={14} color={theme.colors.foregroundMuted} />
       </Pressable>
       {open ? (
         <RNModal transparent animationType="fade" visible onRequestClose={() => setOpen(false)} statusBarTranslucent>
           <Pressable
-            accessibilityLabel="Close"
+            accessibilityLabel={tr("Close")}
             onPress={() => setOpen(false)}
             style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "flex-end" }}
           >
@@ -550,7 +551,7 @@ export function ListEditor({ props }: { props: Props }) {
   if (!binding) return <ErrorLine message="ListEditor expects a $state binding" />;
   const items = Array.isArray(binding.value) ? binding.value : [];
   const label = optionalText(props.label);
-  const placeholder = optionalText(props.placeholder) ?? "Add item…";
+  const placeholder = optionalText(props.placeholder) ?? tr("Add item…");
 
   const add = () => {
     const next = addItem(items, draft);
@@ -616,7 +617,7 @@ export function ListEditor({ props }: { props: Props }) {
           }}
         >
           <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>
-            Add
+            {tr("Add")}
           </Text>
         </Pressable>
       </View>
@@ -711,7 +712,7 @@ export function Rating({ props }: { props: Props }) {
             <Pressable
               key={star}
               onPress={() => setValue(binding.name, star === current ? 0 : star)}
-              accessibilityLabel={`${star} of ${max}`}
+              accessibilityLabel={tr("{n} of {max}", { n: star, max })}
               style={{ padding: 3 }}
             >
               <Icon name="Star" size={18} color={active ? theme.colors.accent : theme.colors.foregroundMuted} />
@@ -949,7 +950,7 @@ export function EditableTable({ props }: { props: Props }) {
           backgroundColor: theme.colors.surface2,
         }}
       >
-        <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>+ Add row</Text>
+        <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{tr("+ Add row")}</Text>
       </Pressable>
     </View>
   );
@@ -1064,7 +1065,7 @@ export function ButtonGroup({ buttons }: { buttons: readonly GroupedButton[] }) 
           <TextInput
             value={draft}
             multiline
-            placeholder="Add a note (optional)"
+            placeholder={tr("Add a note (optional)")}
             placeholderTextColor={theme.colors.foregroundMuted}
             onChangeText={setDraft}
             style={{
@@ -1088,7 +1089,7 @@ export function ButtonGroup({ buttons }: { buttons: readonly GroupedButton[] }) 
 export function Form({ props }: { props: Props }) {
   const { theme, run, answer, dismiss } = useUiRuntime();
   const children = nodes(props.children);
-  const submitLabel = optionalText(props.submit) ?? "Submit";
+  const submitLabel = optionalText(props.submit) ?? tr("Submit");
   const formNode: UiNode = { kind: "node", type: "Form", key: "form", props };
 
   return (
@@ -1104,9 +1105,9 @@ export function Form({ props }: { props: Props }) {
           }}
         >
           {answer === DISMISSED_ANSWER ? (
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Dismissed</Text>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Dismissed")}</Text>
           ) : (
-            <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>Submitted</Text>
+            <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>{tr("Submitted")}</Text>
           )}
         </View>
       ) : (
@@ -1132,7 +1133,7 @@ export function Form({ props }: { props: Props }) {
             </Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={dismiss}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>Dismiss</Text>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>{tr("Dismiss")}</Text>
           </Pressable>
         </View>
       )}
@@ -1179,7 +1180,7 @@ export function FollowUps({ props }: { props: Props }) {
         <TextInput
           value={draft}
           multiline
-          placeholder="Add a note (optional)"
+          placeholder={tr("Add a note (optional)")}
           placeholderTextColor={theme.colors.foregroundMuted}
           onChangeText={setDraft}
           style={{

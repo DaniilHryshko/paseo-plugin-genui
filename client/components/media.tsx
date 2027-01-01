@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -33,7 +34,7 @@ export function ImageSearch({ props }: { props: Props }) {
         }}
       >
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          Searching photo for “{query}”…
+          {tr("Searching photo for “{query}”…", { query })}
         </Text>
       </View>
     );
@@ -116,7 +117,7 @@ function GalleryLightbox({
       uri={result.url}
       width={result.width}
       height={result.height}
-      title={item.caption ?? item.query ?? item.src ?? "Image"}
+      title={item.caption ?? item.query ?? item.src ?? tr("Image")}
       onClose={onClose}
     />
   );

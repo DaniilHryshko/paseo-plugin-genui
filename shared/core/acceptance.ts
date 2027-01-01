@@ -6,6 +6,7 @@
 //
 // Honesty rules: an unknown or missing result is "not tested", never passed;
 // what an owner reported is "claimed", never passed; "done" is a claim.
+import { tr, trn } from "../i18n";
 import { isPlainObject } from "./evaluate";
 import type { Value } from "./types";
 
@@ -566,20 +567,20 @@ export const COUNT_WORD: Readonly<Record<AcceptanceStatus, string>> = {
 
 /** What a check says, in words: "Verified by reviewer", "Claimed by owner, not independently checked", "Not applicable". */
 export function checkLabel(check: Check): string {
-  if (check.notApplicable) return "Not applicable";
-  if (!check.recorded) return "No result recorded";
+  if (check.notApplicable) return tr("Not applicable");
+  if (!check.recorded) return tr("No result recorded");
   const given = check.given === null ? "" : ` (${check.given})`;
   switch (check.status) {
     case "passed":
-      return check.by === null ? `Passed${given}` : `Verified by ${check.by}${given}`;
+      return check.by === null ? `${tr("Passed")}${given}` : `${tr("Verified by {by}", { by: check.by })}${given}`;
     case "claimed":
-      return `Claimed${check.by === null ? "" : ` by ${check.by}`}${given}, not independently checked`;
+      return `${check.by === null ? tr("Claimed") : tr("Claimed by {by}", { by: check.by })}${given}, ${tr("not independently checked")}`;
     case "untested":
-      return check.known ? `Not tested${given}` : `Not tested: “${check.given}” is not a known status`;
+      return check.known ? `${tr("Not tested")}${given}` : tr("Not tested: “{given}” is not a known status", { given: check.given ?? "" });
     case "blocked":
-      return check.needs !== null ? `Blocked, needs you${check.needs === "" ? "" : `: ${check.needs}`}` : `Blocked${given}`;
+      return check.needs !== null ? `${tr("Blocked, needs you")}${check.needs === "" ? "" : `: ${check.needs}`}` : `${tr("Blocked")}${given}`;
     default:
-      return `${STATUS_LABEL[check.status]}${given}`;
+      return `${tr(STATUS_LABEL[check.status])}${given}`;
   }
 }
 
@@ -680,9 +681,10 @@ export function acceptanceVerdict(report: AcceptanceReport): Verdict {
     required++;
     counts[criterion.own.status]++;
   }
-  const noun = optionalTotal > 0 ? ["required criterion", "required criteria"] : ["criterion", "criteria"];
-  const parts = STATUS_ORDER.filter((status) => status !== "passed" && counts[status] > 0).map((status) => `${counts[status]} ${COUNT_WORD[status]}`);
-  const proven = required === 0 ? plural(0, noun[0]!, noun[1]!) : `${counts.passed} of ${plural(required, noun[0]!, noun[1]!)} proven`;
+  const criteria = (count: number) =>
+    optionalTotal > 0 ? trn(count, "{n} required criterion", "{n} required criteria") : trn(count, "{n} criterion", "{n} criteria");
+  const parts = STATUS_ORDER.filter((status) => status !== "passed" && counts[status] > 0).map((status) => tr(`{n} ${COUNT_WORD[status]}`, { n: counts[status] }));
+  const proven = required === 0 ? criteria(0) : tr("{done} of {total} proven", { done: counts.passed, total: criteria(required) });
   let headline: string;
   let tone: Verdict["tone"];
   if (report.criteria.length === 0) {
@@ -704,7 +706,7 @@ export function acceptanceVerdict(report: AcceptanceReport): Verdict {
   return {
     headline,
     tone,
-    proven: headline === "Done" ? `all ${plural(required, noun[0]!, noun[1]!)} proven` : proven,
+    proven: headline === "Done" ? tr("all {total} proven", { total: criteria(required) }) : proven,
     counts,
     parts,
     cells,
@@ -717,8 +719,8 @@ export function acceptanceVerdict(report: AcceptanceReport): Verdict {
 
 /** "Not done: 3 of 8 criteria proven · 2 failing · 1 blocked · 2 only claimed". */
 export function verdictLine(verdict: Verdict): string {
-  if (verdict.headline === "No criteria") return "No criteria yet";
-  return [`${verdict.headline}: ${verdict.proven}`, ...verdict.parts].join(" · ");
+  if (verdict.headline === "No criteria") return tr("No criteria yet");
+  return [`${tr(verdict.headline)}: ${verdict.proven}`, ...verdict.parts].join(" · ");
 }
 
 /** The matrix's cells in words: "24 cells: 24 blocked", "72 cells: 2 proven · 70 untested". */

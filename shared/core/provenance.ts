@@ -7,6 +7,7 @@
 // last stage with a receipt, and says in one line what is true. Unknown is
 // its own state: a stage without a reported outcome is "no receipt", never
 // a pass. Pure: no React, no DOM.
+import { tr, trn } from "../i18n";
 import { formatElapsed, parseDuration, timestamp } from "./pipeline";
 import type { Value } from "./types";
 
@@ -606,11 +607,15 @@ export function mismatchText(stages: readonly Stage[], mismatch: Mismatch, first
   const stage = stages[mismatch.stage];
   const actual = shortValue(mismatch.key, mismatch.actual);
   if (mismatch.check.kind === "expected") {
-    const since = firstWrong < mismatch.stage ? ` (wrong from ${stages[firstWrong].name} on)` : "";
-    return `expected ${mismatch.label} ${shortValue(mismatch.key, mismatch.check.expected)} · ${valueAt(stage, actual)}${since}`;
+    const since = firstWrong < mismatch.stage ? ` (${tr("wrong from {stage} on", { stage: stages[firstWrong].name })})` : "";
+    return `${tr("expected {label} {value}", { label: mismatch.label, value: shortValue(mismatch.key, mismatch.check.expected) })} · ${valueAt(stage, actual)}${since}`;
   }
   const from = stages[mismatch.check.stage];
-  return `${mismatch.label} changed: ${valueAt(from, shortValue(mismatch.key, mismatch.check.previous))} · ${valueAt(stage, actual)}`;
+  return tr("{label} changed: {before} · {after}", {
+    label: mismatch.label,
+    before: valueAt(from, shortValue(mismatch.key, mismatch.check.previous)),
+    after: valueAt(stage, actual),
+  });
 }
 
 function joinNames(names: readonly string[]): string {
@@ -710,9 +715,9 @@ export function chainSummary(provenance: Provenance): string {
   const { stages, totalMs, timed } = provenance;
   const counted = stages.filter((stage) => stage.receipt !== "skipped");
   const receipts = counted.filter((stage) => stage.receipt === "receipt").length;
-  const parts = [`${stages.length} ${stages.length === 1 ? "stage" : "stages"}`];
-  if (receipts < counted.length) parts.push(`${receipts} with a receipt`);
-  if (totalMs !== null) parts.push(`${formatElapsed(totalMs)}${timed < counted.length ? ` (${timed} of ${counted.length} timed)` : ""}`);
+  const parts = [trn(stages.length, "{n} stage", "{n} stages")];
+  if (receipts < counted.length) parts.push(tr("{n} with a receipt", { n: receipts }));
+  if (totalMs !== null) parts.push(`${formatElapsed(totalMs)}${timed < counted.length ? ` (${tr("{timed} of {n} timed", { timed, n: counted.length })})` : ""}`);
   return parts.join(" · ");
 }
 

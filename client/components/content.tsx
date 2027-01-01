@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import { Icon as PaseoIcon, Modal, copyText, useToast } from "@getpaseo/plugin/client/react-native";
 import { ImageLightbox } from "./image-lightbox";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
@@ -96,13 +97,13 @@ export function Draft({ props }: { props: Props }) {
         }}
       >
         <RNText numberOfLines={1} style={{ flex: 1, color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
-          {title ?? "Draft"}
+          {title ?? tr("Draft")}
         </RNText>
-        {action("Source", () => setSource((value) => !value), source)}
-        {action("Copy", () => {
+        {action(tr("Source"), () => setSource((value) => !value), source)}
+        {action(tr("Copy"), () => {
           void copyText(body).then(
-            () => toast.show("Copied", { variant: "success" }),
-            () => toast.error("Could not copy"),
+            () => toast.show(tr("Copied"), { variant: "success" }),
+            () => toast.error(tr("Could not copy")),
           );
         })}
       </View>
@@ -278,7 +279,7 @@ export function LoadedImageView({
           justifyContent: "center",
         }}
       >
-        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Loading image…</RNText>
+        <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Loading image…")}</RNText>
       </View>
     );
   }
@@ -294,7 +295,7 @@ export function LoadedImageView({
         }}
       >
         <RNText style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          {state.error} ({src})
+          {tr(state.error)} ({src})
         </RNText>
       </View>
     );
@@ -317,7 +318,7 @@ export function LoadedImageView({
   return (
     <View style={{ gap: 4 }}>
       {zoomable ? (
-        <Pressable accessibilityRole="imagebutton" accessibilityLabel={`View ${alt ?? src} full size`} onPress={() => setZoomed(true)}>
+        <Pressable accessibilityRole="imagebutton" accessibilityLabel={tr("View {name} full size", { name: alt ?? src })} onPress={() => setZoomed(true)}>
           {picture(height)}
         </Pressable>
       ) : (
@@ -446,7 +447,7 @@ export function Entity({ props }: { props: Props }) {
           {rawPairs.length > 4 ? (
             <Pressable onPress={() => setOpen(true)}>
               <RNText style={{ color: theme.colors.accent, fontSize: 12 }}>
-                View all {rawPairs.length} facts
+                {tr("View all {n} facts", { n: rawPairs.length })}
               </RNText>
             </Pressable>
           ) : null}

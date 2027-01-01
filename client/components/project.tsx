@@ -1,3 +1,4 @@
+import { tr, trn } from "../../shared/i18n";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import React, { useEffect, useMemo, useState } from "react";
@@ -70,7 +71,7 @@ export function Changes({ props }: { props: Props }) {
   if (state === null) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading changes…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Reading changes…")}</Text>
       </View>
     );
   }
@@ -105,7 +106,7 @@ export function Changes({ props }: { props: Props }) {
           {scopeLabel(state.scope)}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontFamily: monoFont }}>
-          {totals.files} files ·{" "}
+          {trn(totals.files, "{n} file", "{n} files")} ·{" "}
           <Text style={{ color: theme.colors.statusSuccess }}>+{totals.additions}</Text>{" "}
           <Text style={{ color: theme.colors.statusDanger }}>−{totals.deletions}</Text>
         </Text>
@@ -157,7 +158,7 @@ export function Changes({ props }: { props: Props }) {
           }}
         >
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-            Show {hiddenFiles} more file{hiddenFiles === 1 ? "" : "s"}
+            {trn(hiddenFiles, "Show {n} more file", "Show {n} more files")}
           </Text>
         </Pressable>
       ) : null}
@@ -188,7 +189,7 @@ export function Commits({ props }: { props: Props }) {
   if (state === null) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading commits…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Reading commits…")}</Text>
       </View>
     );
   }
@@ -217,10 +218,10 @@ export function Commits({ props }: { props: Props }) {
         }}
       >
         <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>
-          {state.branch ?? "HEAD"} vs {state.base}
+          {tr("{branch} vs {base}", { branch: state.branch ?? "HEAD", base: state.base })}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          {commits.length} commit{commits.length === 1 ? "" : "s"}
+          {trn(commits.length, "{n} commit", "{n} commits")}
         </Text>
       </View>
       {commits.map((c, idx) => (
@@ -273,7 +274,7 @@ export function PullRequest({ props }: { props: Props }) {
   if (state === null) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading pull request…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Reading pull request…")}</Text>
       </View>
     );
   }
@@ -282,7 +283,7 @@ export function PullRequest({ props }: { props: Props }) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          No open pull request for {state.branch ?? "this branch"}
+          {tr("No open pull request for {branch}", { branch: state.branch ?? tr("this branch") })}
         </Text>
       </View>
     );
@@ -307,11 +308,12 @@ export function PullRequest({ props }: { props: Props }) {
           </Text>
         </ExternalLink>
         <Text style={{ color: theme.colors.statusSuccess, fontSize: 11.5, fontWeight: "600" }}>
-          {pr.state}
+          {tr(pr.state)}
         </Text>
       </View>
       <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-        {pr.headRef} → {pr.baseRef} · Checks: {checkCounts(pr.checks)} · Review: {pr.review.state}
+        {pr.headRef} → {pr.baseRef} · {tr("Checks: {checks}", { checks: checkCounts(pr.checks) })} ·{" "}
+        {tr("Review: {review}", { review: tr(pr.review.state) })}
       </Text>
     </View>
   );
@@ -345,7 +347,7 @@ export function Threads({ props }: { props: Props }) {
   if (state === null) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading threads…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Reading threads…")}</Text>
       </View>
     );
   }
@@ -381,7 +383,7 @@ export function Threads({ props }: { props: Props }) {
             ) : null}
           </View>
         ) : (
-          <ErrorLine key={t.id} message={`Thread ${t.id} not found`} />
+          <ErrorLine key={t.id} message={tr("Thread {id} not found", { id: t.id })} />
         ),
       )}
     </View>
@@ -406,7 +408,7 @@ export function Environments() {
   if (state === null) {
     return (
       <View style={{ padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>Reading environments…</Text>
+        <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>{tr("Reading environments…")}</Text>
       </View>
     );
   }
@@ -431,7 +433,7 @@ export function Environments() {
               {env.name ?? env.id} {env.branch ? `(${env.branch})` : ""}
             </Text>
             <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
-              {env.kind} · {env.threadCounts.live} active
+              {tr(env.kind)} · {tr("{n} active", { n: env.threadCounts.live })}
             </Text>
           </View>
           {env.path ? (
@@ -577,7 +579,7 @@ export function Transcript({ props }: { props: Props }) {
         >
           <Icon name="Play" size={12} color={theme.colors.accentForeground} />
           <Text style={{ color: theme.colors.accentForeground, fontSize: 12, fontWeight: "600" }}>
-            Play recording
+            {tr("Play recording")}
           </Text>
         </Pressable>
       ) : null}
@@ -605,7 +607,7 @@ export function Transcript({ props }: { props: Props }) {
                   {werCountsText(comp.counts)}
                 </Text>
               ) : (
-                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>Reference</Text>
+                <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{tr("Reference")}</Text>
               )}
             </View>
             <Text selectable style={{ color: theme.colors.foreground, fontSize: 12.5, lineHeight: 19 }}>
@@ -665,7 +667,7 @@ export function Provenance({ props }: { props: Props }) {
               <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
                 {idx + 1}. {stage.name}
               </Text>
-              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{stage.status}</Text>
+              <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{tr(stage.status)}</Text>
             </View>
             {stage.facts.length > 0 ? (
               <Text selectable style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontFamily: monoFont }}>

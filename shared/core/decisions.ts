@@ -3,6 +3,7 @@
 // ranking and an Estimate's three-point (PERT) totals. Shared by the renderers
 // in ui/components/decisions.tsx and the markdown fallback in core/markdown.ts.
 
+import { tr } from "../i18n";
 import { isPlainObject } from "./evaluate";
 import type { Value } from "./types";
 
@@ -138,8 +139,8 @@ export function parseQuantity(value: unknown): Quantity | null {
 export function formatQuantity(quantity: Quantity): string {
   const amount = formatAmount(quantity.value);
   if (quantity.unit === "") return amount;
-  if (quantity.unit === "pts") return `${amount} ${quantity.value === 1 ? "pt" : "pts"}`;
-  return `${amount} ${quantity.unit === "m" ? "min" : quantity.unit}`;
+  if (quantity.unit === "pts") return `${amount} ${tr(quantity.value === 1 ? "pt" : "pts")}`;
+  return `${amount} ${tr(quantity.unit === "m" ? "min" : quantity.unit)}`;
 }
 
 export interface PlanRead {
@@ -522,6 +523,6 @@ export function estimateUnit(value: unknown): string {
 
 /** "3.5 d", "8 pts", "1 pt". */
 export function formatWithUnit(value: number, unit: string): string {
-  if (unit === "pts") return `${formatAmount(value)} ${round(value, 1) === 1 ? "pt" : "pts"}`;
-  return `${formatAmount(value)} ${unit}`;
+  if (unit === "pts") return `${formatAmount(value)} ${tr(round(value, 1) === 1 ? "pt" : "pts")}`;
+  return `${formatAmount(value)} ${tr(unit)}`;
 }

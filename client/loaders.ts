@@ -1,3 +1,4 @@
+import { tr } from "../shared/i18n";
 import { useRpc } from "@getpaseo/plugin/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { collectLoads, dataKey, type DataRequest, type LoadedData, type Program } from "../shared/core";
@@ -200,7 +201,7 @@ export function useTextLoader(scope: FileScope): (path: string) => Promise<TextF
           ? loaded
           : typeof loaded.value === "string"
             ? { ok: true, text: loaded.value }
-            : { ok: false, error: `${path} is not a text file` };
+            : { ok: false, error: tr("{path} is not a text file", { path }) };
       const cached = LOADED_CACHE.get(key);
       if (cached !== undefined) return toText(cached);
       try {

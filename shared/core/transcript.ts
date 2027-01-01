@@ -6,6 +6,7 @@
 // scored: substitutions, deletions, insertions, WER, speaker mismatches, and
 // the error regions a reader steps through. Pure; shared by the renderer and
 // the markdown fallback.
+import { tr } from "../i18n";
 import { objectFields, type Fields } from "./perf-units";
 import type { Value } from "./types";
 
@@ -1285,12 +1286,12 @@ export function describeRegion(region: Region): string {
 /** "3 misheard · 2 missing · 1 extra" (S, D, I) and speaker mismatches, zero parts left out. */
 export function countsText(counts: Counts): string {
   const parts = [
-    counts.substitutions > 0 ? `${counts.substitutions} misheard` : null,
-    counts.deletions > 0 ? `${counts.deletions} missing` : null,
-    counts.insertions > 0 ? `${counts.insertions} extra` : null,
-    counts.speaker !== null && counts.speaker > 0 ? `${counts.speaker} with the wrong speaker` : null,
+    counts.substitutions > 0 ? tr("{n} misheard", { n: counts.substitutions }) : null,
+    counts.deletions > 0 ? tr("{n} missing", { n: counts.deletions }) : null,
+    counts.insertions > 0 ? tr("{n} extra", { n: counts.insertions }) : null,
+    counts.speaker !== null && counts.speaker > 0 ? tr("{n} with the wrong speaker", { n: counts.speaker }) : null,
   ].filter((part) => part !== null);
-  return parts.length === 0 ? "no errors" : parts.join(" · ");
+  return parts.length === 0 ? tr("no errors") : parts.join(" · ");
 }
 
 // ——— Layout ———

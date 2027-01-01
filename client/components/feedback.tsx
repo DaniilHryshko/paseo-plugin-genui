@@ -1,5 +1,6 @@
 // Comments, inline edits and "Other…" boxes. None of them sends anything: each
 // writes one entry into the chat's reply queue, which the next Send carries.
+import { tr } from "../../shared/i18n";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -119,7 +120,7 @@ function ItemFeedback({
       <Editor
         fields={{ comment: draft.text }}
         multiline
-        placeholder="Comment"
+        placeholder={tr("Comment")}
         onChange={(next) => onDraftChange({ mode: "comment", text: next.comment ?? "" })}
         onCancel={() => onDraftChange(null)}
         onSave={() => {
@@ -158,7 +159,7 @@ function ItemFeedback({
             <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{note.comment}</Text>
           </Pressable>
           {open ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="Remove comment" onPress={() => onChange({ ...note, comment: undefined })}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tr("Remove comment")} onPress={() => onChange({ ...note, comment: undefined })}>
               <Icon name="Trash2" size={12} color={theme.colors.foregroundMuted} />
             </Pressable>
           ) : null}
@@ -167,17 +168,17 @@ function ItemFeedback({
       {open ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
           {leading}
-          {comments && !note.comment ? <QuietAction icon="MessageSquare" label="Comment" onPress={startComment} /> : null}
+          {comments && !note.comment ? <QuietAction icon="MessageSquare" label={tr("Comment")} onPress={startComment} /> : null}
           {editable ? (
             <QuietAction
               icon="Edit"
-              label="Edit"
+              label={tr("Edit")}
               onPress={() => {
                 onDraftChange({ mode: "edit", edits: { ...original, ...(note.edits ?? {}) } });
               }}
             />
           ) : null}
-          {editable && edited ? <QuietAction label="Undo edit" onPress={() => onChange({ ...note, edits: undefined })} /> : null}
+          {editable && edited ? <QuietAction label={tr("Undo edit")} onPress={() => onChange({ ...note, edits: undefined })} /> : null}
         </View>
       ) : (
         leading
@@ -239,8 +240,8 @@ function Editor({
         />
       ))}
       <View style={{ flexDirection: "row", gap: 8 }}>
-        <SmallButton label="Save" primary onPress={onSave} />
-        <SmallButton label="Cancel" onPress={onCancel} />
+        <SmallButton label={tr("Save")} primary onPress={onSave} />
+        <SmallButton label={tr("Cancel")} onPress={onCancel} />
       </View>
     </View>
   );
@@ -271,11 +272,11 @@ function SmallButton({ label, primary = false, onPress }: { label: string; prima
 /** "Other…": free-form feedback the agent did not offer a button for. */
 export function Other({ props }: { props: Props }) {
   const { theme, run, setQueued, queued: queuedText, answer, superseded } = useUiRuntime();
-  const label = optionalText(props.label) ?? "Other…";
-  const placeholder = optionalText(props.placeholder) ?? "Tell the agent something else";
+  const label = optionalText(props.label) ?? tr("Other…");
+  const placeholder = optionalText(props.placeholder) ?? tr("Tell the agent something else");
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const id = `other:${label}`;
+  const id = `other:${optionalText(props.label) ?? "Other…"}`;
   const queued = queuedText(id);
 
   if (answer || superseded) return null;
@@ -289,13 +290,13 @@ export function Other({ props }: { props: Props }) {
         </View>
         <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>{queued}</Text>
         <QuietAction
-          label="Edit"
+          label={tr("Edit")}
           onPress={() => {
             setDraft(queued);
             setOpen(true);
           }}
         />
-        <QuietAction label="Remove" onPress={() => setQueued(id, null)} />
+        <QuietAction label={tr("Remove")} onPress={() => setQueued(id, null)} />
       </View>
     );
   }
@@ -344,7 +345,7 @@ export function Other({ props }: { props: Props }) {
       />
       <View style={{ flexDirection: "row", gap: 8 }}>
         <SmallButton
-          label="Send"
+          label={tr("Send")}
           primary
           onPress={() => {
             if (text === "") return;
@@ -354,13 +355,13 @@ export function Other({ props }: { props: Props }) {
           }}
         />
         <SmallButton
-          label="Add to reply"
+          label={tr("Add to reply")}
           onPress={() => {
             setQueued(id, text === "" ? null : text);
             setOpen(false);
           }}
         />
-        <SmallButton label="Cancel" onPress={() => setOpen(false)} />
+        <SmallButton label={tr("Cancel")} onPress={() => setOpen(false)} />
       </View>
     </View>
   );

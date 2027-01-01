@@ -1,3 +1,4 @@
+import { tr, trn } from "../../shared/i18n";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import { ScrollView } from "../host-scroll";
 import React, { useEffect, useMemo, useState } from "react";
@@ -58,7 +59,7 @@ import { propsKey, usePersistedState, useUiRuntime } from "../runtime";
 export function Timer({ props }: { props: Props }) {
   const { theme, monoFont } = useUiRuntime();
   const totalSeconds = finiteNumber(props.seconds);
-  const label = optionalText(props.label) ?? (totalSeconds !== null ? "Timer" : "Stopwatch");
+  const label = optionalText(props.label) ?? (totalSeconds !== null ? tr("Timer") : tr("Stopwatch"));
   const [clock, setClock] = useState<Clock>(STOPPED);
   const [now, setNow] = useState(() => Date.now());
 
@@ -108,7 +109,7 @@ export function Timer({ props }: { props: Props }) {
           }}
         >
           <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>
-            {running ? "Pause" : "Start"}
+            {running ? tr("Pause") : tr("Start")}
           </Text>
         </Pressable>
         <Pressable
@@ -120,7 +121,7 @@ export function Timer({ props }: { props: Props }) {
             backgroundColor: theme.colors.surface1,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>Reset</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 12.5 }}>{tr("Reset")}</Text>
         </Pressable>
       </View>
     </View>
@@ -202,7 +203,7 @@ export function Quiz({ props }: { props: Props }) {
       })}
       {answered > 0 ? (
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          Score: {score} / {questions.length}
+          {tr("Score: {score} / {total}", { score, total: questions.length })}
         </Text>
       ) : null}
     </View>
@@ -234,7 +235,7 @@ export function Flashcards({ props }: { props: Props }) {
         }}
       >
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-          {flipped ? "Back" : "Front"} · Card {index + 1} of {cards.length} (tap to flip)
+          {tr(flipped ? "Back · Card {n} of {total} (tap to flip)" : "Front · Card {n} of {total} (tap to flip)", { n: index + 1, total: cards.length })}
         </Text>
         <Text style={{ color: theme.colors.foreground, fontSize: 14, fontWeight: "600", textAlign: "center" }}>
           {flipped ? card.back : card.front}
@@ -248,7 +249,7 @@ export function Flashcards({ props }: { props: Props }) {
           }}
           style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6, backgroundColor: theme.colors.surface2 }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Previous</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{tr("Previous")}</Text>
         </Pressable>
         <Pressable
           onPress={() => {
@@ -257,7 +258,7 @@ export function Flashcards({ props }: { props: Props }) {
           }}
           style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 6, backgroundColor: theme.colors.surface2 }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Next</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{tr("Next")}</Text>
         </Pressable>
       </View>
     </View>
@@ -284,7 +285,7 @@ export function Walkthrough({ props }: { props: Props }) {
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Text style={{ color: theme.colors.foreground, fontSize: 13.5, fontWeight: "600" }}>
-          {current.title || `Step ${stepIdx + 1}`}
+          {current.title || tr("Step {n}", { n: stepIdx + 1 })}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
           {stepIdx + 1} / {steps.length}
@@ -318,7 +319,7 @@ export function Walkthrough({ props }: { props: Props }) {
             opacity: stepIdx === 0 ? 0.4 : 1,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>Back</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 12 }}>{tr("Back")}</Text>
         </Pressable>
         <Pressable
           disabled={stepIdx >= steps.length - 1}
@@ -331,7 +332,7 @@ export function Walkthrough({ props }: { props: Props }) {
             opacity: stepIdx >= steps.length - 1 ? 0.4 : 1,
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12, fontWeight: "600" }}>Next</Text>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: 12, fontWeight: "600" }}>{tr("Next")}</Text>
         </Pressable>
       </View>
     </View>
@@ -341,7 +342,7 @@ export function Walkthrough({ props }: { props: Props }) {
 export function Plan({ props }: { props: Props }) {
   const { theme, monoFont, run, answer } = useUiRuntime();
   const { steps, error } = readPlan(props.steps);
-  const submitLabel = optionalText(props.submit) ?? "Approve plan";
+  const submitLabel = optionalText(props.submit) ?? tr("Approve plan");
   const [checked, setChecked] = usePersistedState<boolean[]>(
     `plan:${propsKey(props.steps)}`,
     initialChecks(steps),
@@ -416,10 +417,10 @@ export function Plan({ props }: { props: Props }) {
       })}
       <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-          {total.total ? `Estimated total: ${formatQuantity(total.total)}` : `${checked.filter(Boolean).length} steps selected`}
+          {total.total ? tr("Estimated total: {total}", { total: formatQuantity(total.total) }) : trn(checked.filter(Boolean).length, "{n} step selected", "{n} steps selected")}
         </Text>
         {answer ? (
-          <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>Approved</Text>
+          <Text style={{ color: theme.colors.statusSuccess, fontSize: 12 }}>{tr("Approved")}</Text>
         ) : (
           <Pressable
             onPress={() => {
@@ -463,7 +464,7 @@ export function Decision({ props }: { props: Props }) {
     <View style={{ gap: 10 }}>
       <View style={{ gap: 6 }}>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontWeight: "600" }}>
-          Criteria weights
+          {tr("Criteria weights")}
         </Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {model.criteria.map((c, cIdx) => {
@@ -567,7 +568,7 @@ export function Decision({ props }: { props: Props }) {
                     fontWeight: "600",
                   }}
                 >
-                  Go with {opt.name}
+                  {tr("Go with {name}", { name: opt.name })}
                 </Text>
               </Pressable>
               {feedback.controls(entry.index, `option "${opt.name}"`, {})}
@@ -591,7 +592,7 @@ export function Estimate({ props }: { props: Props }) {
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         <View style={{ flex: 1, minWidth: 96, padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>P50 (Expected)</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>{tr("P50 (Expected)")}</Text>
           <Text style={{ color: theme.colors.foreground, fontSize: 16, fontWeight: "700" }}>
             {formatWithUnit(totals.p50, unit)}
           </Text>
@@ -603,7 +604,7 @@ export function Estimate({ props }: { props: Props }) {
           </Text>
         </View>
         <View style={{ flex: 1, minWidth: 96, padding: 10, borderRadius: 8, backgroundColor: theme.colors.surface2 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>P90 (Safe)</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>{tr("P90 (Safe)")}</Text>
           <Text style={{ color: theme.colors.statusWarning, fontSize: 16, fontWeight: "700" }}>
             {formatWithUnit(totals.p90, unit)}
           </Text>
@@ -764,7 +765,7 @@ export function Roadmap({ props }: { props: Props }) {
                     {item.title}
                   </Text>
                   <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
-                    {formatRange(item.start, item.end, today)} · {ROADMAP_STATUS_LABEL[item.status]}
+                    {formatRange(item.start, item.end, today)} · {tr(ROADMAP_STATUS_LABEL[item.status])}
                   </Text>
                 </View>
                 <View style={{ height: 8, borderRadius: 4, backgroundColor: theme.colors.surface1 }}>
@@ -828,7 +829,7 @@ export function Status({ props }: { props: Props }) {
                 {item.name}
               </Text>
               <Text style={{ color, fontSize: 11.5, fontWeight: "600" }}>
-                {item.status ? HEALTH_LABEL[item.status] : item.given ?? "Unknown"}
+                {item.status ? tr(HEALTH_LABEL[item.status]) : item.given ?? tr("Unknown")}
                 {item.progress !== null ? ` (${Math.round(item.progress)}%)` : ""}
               </Text>
             </View>
@@ -836,7 +837,7 @@ export function Status({ props }: { props: Props }) {
               <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
                 {[
                   item.owner,
-                  item.due !== null ? `Due ${formatDay(item.due, today)}` : null,
+                  item.due !== null ? tr("Due {day}", { day: formatDay(item.due, today) }) : null,
                   item.note,
                 ]
                   .filter(Boolean)

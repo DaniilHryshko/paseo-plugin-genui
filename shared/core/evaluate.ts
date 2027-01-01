@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import type { ArrowExpr, CallExpr, Expr, Program } from "./ast";
 import { FORBIDDEN_PROPERTIES, LIMITS, type ComponentName, type ComponentSpec, type ParamSpec } from "./catalog";
 import { DiagnosticList, type Pos } from "./diagnostics";
@@ -720,7 +721,7 @@ const Interpreter = defineClass(
           const path = this.text(args[0], posAt(0), "Load()");
           const loaded = this.data.get(dataKey({ path, raw: false }));
           if (loaded === undefined) throw new LoadPending(call.pos, path);
-          if (!loaded.ok) throw new RuntimeError(call.pos, `Couldn't load ${path}: ${loaded.error}`);
+          if (!loaded.ok) throw new RuntimeError(call.pos, tr("Couldn't load {path}: {error}", { path, error: tr(loaded.error) }));
           return loaded.value;
         }
         case "Number": {

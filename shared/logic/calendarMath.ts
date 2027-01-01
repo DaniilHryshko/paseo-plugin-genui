@@ -1,17 +1,18 @@
 // Calendar-heatmap arithmetic on whole days. A day is its number since
 // 1970-01-01 in UTC, so `yyyy-mm-dd` strings map to days and back without any
 // time zone ever moving one across midnight. No DOM: testable in node.
+import { formatDate } from "../i18n";
 import { finiteNumber, isObject } from "./values";
 
 const DAY_MS = 86_400_000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
-const DAY_FORMAT = new Intl.DateTimeFormat("en-US", {
+const DAY_FORMAT = {
   weekday: "short",
   month: "short",
   day: "numeric",
   year: "numeric",
   timeZone: "UTC",
-});
+} as const;
 
 /** A real calendar date written `yyyy-mm-dd` as its day number; anything else is null. */
 export function parseDay(value: unknown): number | null {
@@ -32,7 +33,7 @@ export function dayString(day: number): string {
 
 /** "Tue, Mar 4, 2026". */
 export function dayLabel(day: number): string {
-  return DAY_FORMAT.format(new Date(day * DAY_MS));
+  return formatDate(new Date(day * DAY_MS), DAY_FORMAT);
 }
 
 /** 0 for Sunday … 6 for Saturday; day 0 (1970-01-01) was a Thursday. */

@@ -1,3 +1,4 @@
+import { tr } from "../shared/i18n";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Platform } from "react-native";
 import { createElement as h } from "react";
@@ -243,7 +244,7 @@ export function mountSandboxedAppIframe(
   if (typeof container.appendChild !== "function") return noop;
 
   const iframe = web.document.createElement("iframe");
-  iframe.title = "Interactive App";
+  iframe.title = tr("Interactive App");
   iframe.setAttribute("sandbox", "allow-scripts");
   iframe.referrerPolicy = "no-referrer";
   iframe.style.width = "100%";

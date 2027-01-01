@@ -9,6 +9,11 @@
     "assets/screenshot-gallery.png",
     "assets/screenshot-playground.png"
   ],
+  "translations": {
+    "ru": {
+      "description": "Агенты отвечают графиками, схемами, картами, планами и формами прямо в чате."
+    }
+  },
   "requirements": {
     "paseo": ">=0.14.0"
   }

@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Image,
@@ -261,15 +262,15 @@ export function ImageLightbox({
   ).current;
 
   const hint = web
-    ? `Scroll to zoom${current.zoom > fit ? " · drag to move" : ""}${zoomable ? " · click for 100%" : ""} · Esc to close`
+    ? [tr("Scroll to zoom"), current.zoom > fit ? tr("drag to move") : "", zoomable ? tr("click for 100%") : "", tr("Esc to close")].filter(Boolean).join(" · ")
     : android
       ? pinch.zoom > 1.01
-        ? "Pinch to zoom · drag to move · double-tap to fit"
-        : "Pinch or double-tap to zoom · tap to close"
+        ? tr("Pinch to zoom · drag to move · double-tap to fit")
+        : tr("Pinch or double-tap to zoom · tap to close")
       : zoomable
         ? actual
-          ? "Tap to fit"
-          : "Tap to zoom"
+          ? tr("Tap to fit")
+          : tr("Tap to zoom")
         : "";
 
   return (
@@ -284,7 +285,7 @@ export function ImageLightbox({
               {natural !== null ? `   ${natural.width} × ${natural.height}` : ""}
             </Text>
             {natural !== null ? <Text style={styles.percent}>{Math.round(scale * 100)}%</Text> : null}
-            <Pressable accessibilityRole="button" accessibilityLabel="Close" hitSlop={16} onPress={onClose} style={styles.close}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tr("Close")} hitSlop={16} onPress={onClose} style={styles.close}>
               <Text style={styles.closeText}>✕</Text>
             </Pressable>
           </View>
@@ -294,7 +295,7 @@ export function ImageLightbox({
               style={styles.webStage}
               onLayout={(e) => setStage({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
             >
-              <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={closeFromStage} style={StyleSheet.absoluteFill} />
+              <Pressable accessibilityRole="button" accessibilityLabel={tr("Close")} onPress={closeFromStage} style={StyleSheet.absoluteFill} />
               {shown !== null ? (
                 <Pressable
                   accessibilityRole="imagebutton"
@@ -311,7 +312,7 @@ export function ImageLightbox({
                 </Pressable>
               ) : (
                 // The fitted image fills the stage; let clicks through to the Close target under it.
-                (fitted && <View pointerEvents="none">{fitted}</View>) ?? <Text style={[styles.percent, styles.loading]}>Loading…</Text>
+                (fitted && <View pointerEvents="none">{fitted}</View>) ?? <Text style={[styles.percent, styles.loading]}>{tr("Loading…")}</Text>
               )}
             </View>
           ) : android ? (
@@ -332,7 +333,7 @@ export function ImageLightbox({
                   <Image source={{ uri }} resizeMode="contain" style={{ width: natural.width * fit, height: natural.height * fit }} />
                 </View>
               ) : (
-                <View pointerEvents="none">{fitted ?? <Text style={[styles.percent, styles.loading]}>Loading…</Text>}</View>
+                <View pointerEvents="none">{fitted ?? <Text style={[styles.percent, styles.loading]}>{tr("Loading…")}</Text>}</View>
               )}
             </View>
           ) : (
@@ -345,7 +346,7 @@ export function ImageLightbox({
             >
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Close"
+                accessibilityLabel={tr("Close")}
                 onPress={onClose}
                 style={{ minHeight: stageHeight, minWidth: stageWidth }}
               >
@@ -356,7 +357,7 @@ export function ImageLightbox({
                   {shown !== null ? (
                     <Pressable
                       accessibilityRole="imagebutton"
-                      accessibilityLabel={zoomable ? (actual ? "Fit to window" : "Show actual size") : title}
+                      accessibilityLabel={zoomable ? (actual ? tr("Fit to window") : tr("Show actual size")) : title}
                       onPress={() => {
                         if (zoomable) setActual((value) => !value);
                       }}
@@ -365,7 +366,7 @@ export function ImageLightbox({
                     </Pressable>
                   ) : (
                     // Without a size there is nothing to zoom: as on web, taps go through to Close.
-                    <View pointerEvents="none">{fitted ?? <Text style={styles.percent}>Loading…</Text>}</View>
+                    <View pointerEvents="none">{fitted ?? <Text style={styles.percent}>{tr("Loading…")}</Text>}</View>
                   )}
                 </ScrollView>
               </Pressable>

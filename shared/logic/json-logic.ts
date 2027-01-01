@@ -3,6 +3,7 @@
 // thousand-item array costs a hundred rows until the user asks for more.
 // Each row's id is its JSONPath (`$.items[3].name`), which is also what
 // "copy path" copies. Pure: no React, no DOM.
+import { trn } from "../i18n";
 import type { Value } from "../core/types";
 
 export type JsonKind = "object" | "array" | "string" | "number" | "boolean" | "null";
@@ -47,7 +48,7 @@ export function sizeText(value: Value): string {
   if (typeof value !== "object" || value === null) return "";
   const array = Array.isArray(value);
   const count = array ? value.length : Object.keys(value).length;
-  return `${count} ${array ? "item" : "key"}${count === 1 ? "" : "s"}`;
+  return array ? trn(count, "{n} item", "{n} items") : trn(count, "{n} key", "{n} keys");
 }
 
 /** What copying a value puts on the clipboard: strings bare, other scalars as written, containers as indented JSON. */

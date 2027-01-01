@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { Icon } from "@getpaseo/plugin/client/react-native";
 import { ScrollView } from "../host-scroll";
@@ -146,7 +147,7 @@ export function Diagram({ props }: { props: Props }) {
           }}
         >
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
-            {showCode ? "Diagram" : "Mermaid"}
+            {showCode ? tr("Diagram") : "Mermaid"}
           </Text>
         </Pressable>
         <Pressable
@@ -341,16 +342,16 @@ function PopOut({
     <Modal animationType="fade" visible onRequestClose={onClose} statusBarTranslucent>
       <View style={{ flex: 1, backgroundColor: theme.colors.surface0, paddingTop: 12, gap: 8 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 6, paddingHorizontal: 12 }}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Zoom out" onPress={() => setZoom(zoomOut)} style={button}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr("Zoom out")} onPress={() => setZoom(zoomOut)} style={button}>
             <Text style={label}>−</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Fit to window" onPress={() => setZoom(1)} style={button}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr("Fit to window")} onPress={() => setZoom(1)} style={button}>
             <Text style={label}>{Math.round(zoom * 100)}%</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Zoom in" onPress={() => setZoom(zoomIn)} style={button}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr("Zoom in")} onPress={() => setZoom(zoomIn)} style={button}>
             <Text style={label}>+</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={button}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr("Close")} onPress={onClose} style={button}>
             <Icon name="X" size={14} color={theme.colors.foregroundMuted} />
           </Pressable>
         </View>

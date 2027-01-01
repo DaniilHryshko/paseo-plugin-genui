@@ -4,6 +4,7 @@
 // the suites a very large JUnit report becomes. Also the pieces of a failure
 // message the renderer and the markdown fallback share: ANSI colour codes and
 // stack frames. Pure: no React, no DOM.
+import { tr } from "../i18n";
 import type { Value } from "./types";
 
 export type TestStatus = "passed" | "failed" | "skipped";
@@ -307,8 +308,8 @@ export function groupTests(tests: readonly TestCase[]): TestGroup[] {
 
 /** "3 failed, 45 passed, 2 skipped": failures first, zero counts left out, "no tests" when empty. */
 export function countsText(counts: Readonly<Record<TestStatus, number>>): string {
-  const parts = (["failed", "passed", "skipped"] as const).filter((status) => counts[status] > 0).map((status) => `${counts[status]} ${status}`);
-  return parts.length === 0 ? "no tests" : parts.join(", ");
+  const parts = (["failed", "passed", "skipped"] as const).filter((status) => counts[status] > 0).map((status) => tr(`{n} ${status}`, { n: counts[status] }));
+  return parts.length === 0 ? tr("no tests") : parts.join(", ");
 }
 
 /** `0.4 ms`, `12 ms`, `1.24 s`, `14.2 s`, `2m 05s`. */

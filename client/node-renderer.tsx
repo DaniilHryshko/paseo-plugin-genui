@@ -1,3 +1,4 @@
+import { tr } from "../shared/i18n";
 import React, { Component, type ComponentClass, type ComponentType, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import type { ComponentName } from "../shared/core/catalog";
@@ -25,6 +26,7 @@ export function registerRenderers(
   buttonGroupComponent = buttonGroup;
 }
 
+/** An error in place of a component; known messages show in the plugin's language. */
 export function ErrorLine({ message }: { message: string }) {
   const { theme } = useUiRuntime();
   return (
@@ -39,7 +41,7 @@ export function ErrorLine({ message }: { message: string }) {
       }}
     >
       <Text selectable style={{ color: theme.colors.statusDanger, fontSize: 12 }}>
-        {message}
+        {tr(message)}
       </Text>
     </View>
   );
@@ -65,7 +67,7 @@ export function LoadingPlaceholder({
       }}
     >
       <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-        {component ? `Loading ${component} (${path})…` : `Loading ${path}…`}
+        {component ? tr("Loading {component} ({path})…", { component, path }) : tr("Loading {name}…", { name: path })}
       </Text>
     </View>
   );

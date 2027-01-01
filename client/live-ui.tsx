@@ -1,3 +1,4 @@
+import { tr, trn } from "../shared/i18n";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { openExternalUrl, useAgent, usePaseo, type PluginTimelineItemProps } from "@getpaseo/plugin/client";
 import { Icon, copyText, useRevealedText, useToast } from "@getpaseo/plugin/client/react-native";
@@ -155,7 +156,7 @@ export function LiveUi({
           return;
         case "copy":
           await copyText(action.text);
-          toast.show("Copied", { variant: "success" });
+          toast.show(tr("Copied"), { variant: "success" });
           return;
       }
     },
@@ -280,7 +281,7 @@ function SourceFooter({
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           {diagnostics.length > 0 ? (
             <Text style={{ color: theme.colors.statusWarning, fontSize: 11 }}>
-              {diagnostics.length} warning{diagnostics.length === 1 ? "" : "s"}
+              {trn(diagnostics.length, "{n} warning", "{n} warnings")}
             </Text>
           ) : null}
           <Pressable
@@ -289,8 +290,8 @@ function SourceFooter({
           >
             <Icon name="Code" size={11} color={theme.colors.foregroundMuted} />
             <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>
-              {open ? "Hide source" : "Source"}
-              {fileCount > 0 ? ` (${fileCount} file${fileCount === 1 ? "" : "s"})` : ""}
+              {open ? tr("Hide source") : tr("Source")}
+              {fileCount > 0 ? ` (${trn(fileCount, "{n} file", "{n} files")})` : ""}
             </Text>
           </Pressable>
         </View>
@@ -307,13 +308,13 @@ function SourceFooter({
           }}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>Spec source</Text>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11 }}>{tr("Spec source")}</Text>
             <Pressable
               style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" }}
               onPress={() => {
                 void copyText(source).then(
-                  () => toast.show("Source copied", { variant: "success" }),
-                  () => toast.error("Could not copy"),
+                  () => toast.show(tr("Source copied"), { variant: "success" }),
+                  () => toast.error(tr("Could not copy")),
                 );
               }}
             >
@@ -406,7 +407,7 @@ export function AppBlockView({
             padding: 16,
           }}
         >
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>Building app…</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>{tr("Building app…")}</Text>
         </View>
       </TypographyProvider>
     );
@@ -433,7 +434,7 @@ export function AppBlockView({
                 {appTitle(html)}
               </Text>
               <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-                Open on desktop to run this app.
+                {tr("Open on desktop to run this app.")}
               </Text>
             </View>
           )}
@@ -497,7 +498,7 @@ export function SpecBlockView({
               padding: 16,
             }}
           >
-            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>Building UI…</Text>
+            <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12.5 }}>{tr("Building UI…")}</Text>
           </View>
         </TypographyProvider>
       );
@@ -515,7 +516,7 @@ export function SpecBlockView({
           }}
         >
           <Text style={{ color: theme.colors.statusDanger, fontSize: 12.5, fontWeight: "600" }}>
-            This UI couldn&apos;t be rendered
+            {tr("This UI couldn't be rendered")}
           </Text>
           {result.diagnostics.map((d, idx) => (
             <Text
@@ -574,9 +575,9 @@ export function TimelineBlockItem({
     (path: string, line?: number) => {
       try {
         if (openWorkspaceFile(path, line, agent && { ...agent, id: agentId }, workspaceLayout)) return true;
-        toast.error("Could not open the file. Check the path and workspace.");
+        toast.error(tr("Could not open the file. Check the path and workspace."));
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Could not open the file.");
+        toast.error(error instanceof Error ? error.message : tr("Could not open the file."));
       }
       return false;
     },

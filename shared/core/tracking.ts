@@ -3,6 +3,7 @@
 // print into one card/item shape, and the calendar maths they share. Dates are
 // whole days (days since 1970-01-01, UTC), so no timezone ever moves a due
 // date; "today" is always passed in, never read from the clock here.
+import { formatDate, tr } from "../i18n";
 import { isPlainObject } from "./evaluate";
 import type { Value } from "./types";
 
@@ -59,20 +60,20 @@ export function isoDay(day: number): string {
   return utc(day).toISOString().slice(0, 10);
 }
 
-const SHORT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-const LONG = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const MONTH = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
-const MONTH_YEAR = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-const WEEKDAY = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const SHORT = { month: "short", day: "numeric", timeZone: "UTC" } as const;
+const LONG = { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" } as const;
+const MONTH = { month: "short", timeZone: "UTC" } as const;
+const MONTH_YEAR = { month: "short", year: "numeric", timeZone: "UTC" } as const;
+const WEEKDAY = { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" } as const;
 
 /** "Oct 10", with the year when it isn't `today`'s year. */
 export function formatDay(day: number, today: number): string {
-  return (utc(day).getUTCFullYear() === utc(today).getUTCFullYear() ? SHORT : LONG).format(utc(day));
+  return formatDate(utc(day), utc(day).getUTCFullYear() === utc(today).getUTCFullYear() ? SHORT : LONG);
 }
 
 /** "Sat, Oct 10, 2026": the exact date, for titles. */
 export function fullDay(day: number): string {
-  return WEEKDAY.format(utc(day));
+  return formatDate(utc(day), WEEKDAY);
 }
 
 /** "Oct 1 – Oct 20" (or one date when both are the same day). */
@@ -252,9 +253,9 @@ export function boardStatus(value: Field): string {
 }
 
 function statusLabel(status: string, given: ReadonlyMap<string, string>): string {
-  if (status === NO_STATUS) return "No status";
+  if (status === NO_STATUS) return tr("No status");
   const known = Object.hasOwn(WORKFLOW_LABEL, status) ? WORKFLOW_LABEL[status] : undefined;
-  if (known !== undefined) return known;
+  if (known !== undefined) return tr(known);
   const raw = given.get(status) ?? status.replace(/_/g, " ");
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
@@ -617,7 +618,7 @@ function axis(lo: number, hi: number, today: number): Pick<Roadmap, "from" | "to
     to = hi + 1;
     for (let day = from; day < to; day += 1) {
       const first = utc(day).getUTCDate() === 1 || day === from;
-      ticks.push({ day, label: first ? SHORT.format(utc(day)) : String(utc(day).getUTCDate()), major: utc(day).getUTCDate() === 1 });
+      ticks.push({ day, label: first ? formatDate(utc(day), SHORT) : String(utc(day).getUTCDate()), major: utc(day).getUTCDate() === 1 });
     }
   } else if (scale === "weeks") {
     from = mondayOf(lo);
@@ -627,14 +628,14 @@ function axis(lo: number, hi: number, today: number): Pick<Roadmap, "from" | "to
       const date = utc(day);
       const newMonth = date.getUTCMonth() !== month;
       month = date.getUTCMonth();
-      ticks.push({ day, label: newMonth ? SHORT.format(date) : String(date.getUTCDate()), major: newMonth && day !== from });
+      ticks.push({ day, label: newMonth ? formatDate(date, SHORT) : String(date.getUTCDate()), major: newMonth && day !== from });
     }
   } else {
     from = monthStart(lo);
     to = monthStart(hi - 1, 1);
     for (let day = from; day < to; day = monthStart(day, 1)) {
       const january = utc(day).getUTCMonth() === 0;
-      ticks.push({ day, label: (january || day === from ? MONTH_YEAR : MONTH).format(utc(day)), major: january });
+      ticks.push({ day, label: formatDate(utc(day), january || day === from ? MONTH_YEAR : MONTH), major: january });
     }
   }
   return { from, to, scale, ticks };

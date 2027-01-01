@@ -1,3 +1,4 @@
+import { tr } from "../shared/i18n";
 import { useSettings, type PluginSurfaceProps } from "@getpaseo/plugin/client";
 import { SettingsAction, SettingsCard, SettingsInput, SettingsSection, SettingsSwitch } from "@getpaseo/plugin/client/ui";
 import React from "react";
@@ -16,7 +17,7 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
     return (
       <TypographyProvider value={typography}>
         <View style={{ padding: 16 }}>
-          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13 }}>Loading settings…</Text>
+          <Text style={{ color: theme.colors.foregroundMuted, fontSize: 13 }}>{tr("Loading settings…")}</Text>
         </View>
       </TypographyProvider>
     );
@@ -36,11 +37,11 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
 
   return (
     <View style={{ gap: 16 }}>
-      <SettingsSection title="Agent instructions">
+      <SettingsSection title={tr("Agent instructions")}>
         <SettingsCard>
           <SettingsSwitch
-            label="Automatically teach new agents Generative UI"
-            hint="Appends the 86-component ```ui and ```app reference to new agents' system prompt on creation."
+            label={tr("Automatically teach new agents Generative UI")}
+            hint={tr("Appends the 86-component ```ui and ```app reference to new agents' system prompt on creation.")}
             value={values.autoInstructions}
             onValueChange={(autoInstructions) => {
               void save({ ...values, autoInstructions }, revision);
@@ -48,8 +49,8 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
           />
           {canSkipSpawnedAgents ? (
             <SettingsSwitch
-              label="Skip agents started by other agents"
-              hint="Omits automatic instructions from new child agents. User-facing usage-router handoffs keep the reference. Existing agents are unchanged."
+              label={tr("Skip agents started by other agents")}
+              hint={tr("Omits automatic instructions from new child agents. User-facing usage-router handoffs keep the reference. Existing agents are unchanged.")}
               value={values.skipSpawnedAgents}
               onValueChange={(skipSpawnedAgents) => {
                 void save({ ...values, skipSpawnedAgents }, revision);
@@ -57,8 +58,8 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
             />
           ) : null}
           <SettingsSwitch
-            label="Ask agents to fix broken blocks"
-            hint="When a reply has ```ui blocks that show as errors, send the agent one follow-up to rewrite them. The follow-up is a new turn, so the chat shows as unread again when it ends."
+            label={tr("Ask agents to fix broken blocks")}
+            hint={tr("When a reply has ```ui blocks that show as errors, send the agent one follow-up to rewrite them. The follow-up is a new turn, so the chat shows as unread again when it ends.")}
             value={values.autoRepair}
             onValueChange={(autoRepair) => {
               void save({ ...values, autoRepair }, revision);
@@ -67,11 +68,11 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
         </SettingsCard>
       </SettingsSection>
 
-      <SettingsSection title="Sidebar">
+      <SettingsSection title={tr("Sidebar")}>
         <SettingsCard>
           <SettingsSwitch
-            label="Show Gen-UI Gallery in the sidebar"
-            hint="The gallery stays available as a workspace and Explorer panel when the sidebar item is hidden."
+            label={tr("Show Gen-UI Gallery in the sidebar")}
+            hint={tr("The gallery stays available as a workspace and Explorer panel when the sidebar item is hidden.")}
             value={values.sidebarItem}
             onValueChange={(sidebarItem) => {
               void save({ ...values, sidebarItem }, revision);
@@ -80,11 +81,11 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
         </SettingsCard>
       </SettingsSection>
 
-      <SettingsSection title="Network and web lookups">
+      <SettingsSection title={tr("Network and web lookups")}>
         <SettingsCard>
           <SettingsSwitch
-            label="Web lookups"
-            hint="Lets ImageSearch (Wikimedia Commons), Map (Photon geocoding and OpenStreetMap tiles), and https Image links fetch through the Paseo daemon with private-IP protection and caching."
+            label={tr("Web lookups")}
+            hint={tr("Lets ImageSearch (Wikimedia Commons), Map (Photon geocoding and OpenStreetMap tiles), and https Image links fetch through the Paseo daemon with private-IP protection and caching.")}
             value={values.webLookups}
             onValueChange={(webLookups) => {
               void save({ ...values, webLookups }, revision);
@@ -93,18 +94,18 @@ export function GenUiSettingsScreen({ theme, layout, canSkipSpawnedAgents }: Plu
         </SettingsCard>
       </SettingsSection>
 
-      <SettingsSection title="Files">
+      <SettingsSection title={tr("Files")}>
         <SettingsCard>
           <SettingsInput
-            label="Extra folders"
-            hint="Comma-separated folders, besides the workspace, thread storage and /tmp, that Load, Snippet and Image can read."
+            label={tr("Extra folders")}
+            hint={tr("Comma-separated folders, besides the workspace, thread storage and /tmp, that Load, Snippet and Image can read.")}
             initialValue={values.extraFolders}
             placeholder="~/dev/scratch"
             onChangeText={setFolders}
           />
           <SettingsAction
-            label="Apply folder changes"
-            actionLabel="Save"
+            label={tr("Apply folder changes")}
+            actionLabel={tr("Save")}
             disabled={folders === null || folders === values.extraFolders}
             onPress={() => {
               if (folders !== null) void save({ ...values, extraFolders: folders }, revision);

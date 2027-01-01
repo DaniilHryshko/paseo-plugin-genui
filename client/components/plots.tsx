@@ -1,3 +1,4 @@
+import { tr } from "../../shared/i18n";
 import React, { memo, useMemo, useState } from "react";
 import { Platform, Pressable, View, type TextStyle } from "react-native";
 import { Text } from "../typography";
@@ -196,7 +197,7 @@ export function Cartesian({ kind, labels, series, unit, stacked }: ChartProps & 
     if (model && Number.isFinite(x) && Number.isFinite(y))
       setCursor(start + pickRow(model.xs, model.positions, x, y, kind === "scatter"));
   }
-  if (!rows.length) return <Text style={muted}>{kind === "scatter" ? "No numeric x/y pairs" : "No data"}</Text>;
+  if (!rows.length) return <Text style={muted}>{kind === "scatter" ? tr("No numeric x/y pairs") : tr("No data")}</Text>;
   const labelWidth = Math.min(96, Math.max(42, w / Math.min(8, size + 2)));
   const labelLeft = (x: number) => Math.min(w + 22 - labelWidth, Math.max(-gutter + 4, x - labelWidth / 2));
   let last = -Infinity;
@@ -205,7 +206,7 @@ export function Cartesian({ kind, labels, series, unit, stacked }: ChartProps & 
       <Readout {...{ series, labels, unit }} index={rows[current].index} compare={kind === "line"} />
       <View style={{ height: height + 44, marginLeft: gutter, marginRight: 22, paddingTop: 12 }}>
         {!model ? (
-          <Text style={muted}>No plottable values in this range</Text>
+          <Text style={muted}>{tr("No plottable values in this range")}</Text>
         ) : width > 0 ? (
           <View style={{ width: w, height }}>
             {model.ticks.map(({ value, y }, k) => (
@@ -301,11 +302,11 @@ export function Cartesian({ kind, labels, series, unit, stacked }: ChartProps & 
         >
           <Controls
             actions={[
-              ["‹", "Previous sample", current > 0 ? () => move(-1) : null],
-              ["›", "Next sample", current + 1 < rows.length ? () => move(1) : null],
-              ["−", "Zoom out", size < rows.length ? () => zoom(size * 2) : null],
-              ["+", "Zoom in", size > 2 ? () => zoom(size / 2) : null],
-              ["↺", "Reset zoom", range ? () => setRange(null) : null],
+              ["‹", tr("Previous sample"), current > 0 ? () => move(-1) : null],
+              ["›", tr("Next sample"), current + 1 < rows.length ? () => move(1) : null],
+              ["−", tr("Zoom out"), size < rows.length ? () => zoom(size * 2) : null],
+              ["+", tr("Zoom in"), size > 2 ? () => zoom(size / 2) : null],
+              ["↺", tr("Reset zoom"), range ? () => setRange(null) : null],
             ]}
           />
           <Text style={muted}>
@@ -322,7 +323,7 @@ export function Radar({ series, labels, unit }: ChartProps) {
   const [width, setWidth] = useState(0);
   const [index, setIndex] = useState(0);
   const n = labels.length;
-  if (n < 3) return <Text style={{ color: theme.colors.foregroundMuted }}>Radar needs at least three axes</Text>;
+  if (n < 3) return <Text style={{ color: theme.colors.foregroundMuted }}>{tr("Radar needs at least three axes")}</Text>;
   const radius = Math.max(30, Math.min(114, width / 2 - 73));
   const cx = width / 2,
     cy = radius + 32;
@@ -402,7 +403,7 @@ export function Pie({ series, labels, unit }: ChartProps) {
   const total = slices.reduce((a, b) => a + b.value, 0);
   const tones: Tone[] = ["info", "good", "warn", "bad", "neutral"];
   if (!total || !Number.isFinite(total))
-    return <Text style={{ color: theme.colors.foregroundMuted }}>No positive values</Text>;
+    return <Text style={{ color: theme.colors.foregroundMuted }}>{tr("No positive values")}</Text>;
   let angle = 0;
   const marks: Mark[] = slices.map(({ value }, i) => {
     const arc = (value / total) * 2 * Math.PI;

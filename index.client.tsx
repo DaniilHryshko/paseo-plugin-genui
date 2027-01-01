@@ -1,3 +1,4 @@
+import { chooseLocale, setLocale, tr } from "./shared/i18n";
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import React from "react";
 import { buildFullInstructions } from "./shared/instructions";
@@ -21,7 +22,18 @@ import type { WorkspaceLayout } from "./client/web";
 import { registerQueuePills } from "./client/queue-pill";
 import { GenUiSettingsScreen } from "./client/settings";
 
+/** Shows the plugin in the app's language, also after the user changes it. Older apps report none. */
+function followAppLanguage(client: PluginClientContext): () => void {
+  const i18n = client.i18n as
+    | { readonly locale?: string; getSnapshot?: () => string; subscribe?: (listener: () => void) => () => void }
+    | undefined;
+  const apply = () => setLocale(chooseLocale(i18n?.getSnapshot?.() ?? i18n?.locale));
+  apply();
+  return i18n?.subscribe?.(apply) ?? (() => {});
+}
+
 export default function contribute(client: PluginClientContext) {
+  const stopFollowingLanguage = followAppLanguage(client);
   const playAudio = async (dataUrl: string) => {
     const comma = dataUrl.indexOf(",");
     if (comma === -1) return;
@@ -63,19 +75,19 @@ export default function contribute(client: PluginClientContext) {
 
   client.addScreen({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: tr("Gen-UI Gallery"),
     Component: (props) => <GalleryScreen {...props} playAudio={playAudio} />,
   });
 
   client.addSidebarHeaderItem({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: tr("Gen-UI Gallery"),
     Component: GallerySidebarItem,
   });
 
   client.addWorkspacePanel({
     id: "gallery",
-    title: "Gen-UI Gallery",
+    title: tr("Gen-UI Gallery"),
     icon: "LayoutGrid",
     context: "workspace",
     locations: ["workspace", "explorer"],
@@ -91,7 +103,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSlashCommand({
     name: "genui",
-    description: "Enable Generative UI inline components for this agent",
+    description: tr("Enable Generative UI inline components for this agent"),
     argumentHint: "[prompt]",
     context: "agent",
     async onSubmit({ args, paseo, agent }) {
@@ -104,7 +116,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSlashCommand({
     name: "genui-demo",
-    description: "Insert a live interactive Gen-UI block into this chat",
+    description: tr("Insert a live interactive Gen-UI block into this chat"),
     argumentHint: "[ComponentName]",
     context: "agent",
     async onSubmit({ args, rpc, agent }) {
@@ -117,7 +129,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addSlashCommand({
     name: "genui-gallery",
-    description: "Open the Gen-UI Gallery (86 components, 170+ examples)",
+    description: tr("Open the Gen-UI Gallery (86 components, 170+ examples)"),
     argumentHint: "",
     context: "workspace",
     onSubmit({ openScreen }) {
@@ -127,7 +139,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-gallery",
-    title: "Gen-UI: Open Component Gallery",
+    title: tr("Gen-UI: Open Component Gallery"),
     icon: "LayoutGrid",
     keywords: ["genui", "gallery", "charts", "diagrams", "ui"],
     context: "global",
@@ -138,7 +150,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-workspace-gallery",
-    title: "Gen-UI: Open Gallery Panel in Workspace",
+    title: tr("Gen-UI: Open Gallery Panel in Workspace"),
     icon: "LayoutGrid",
     keywords: ["genui", "panel", "playground"],
     context: "workspace",
@@ -149,7 +161,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "insert-demo",
-    title: "Gen-UI: Insert Interactive Demo Block",
+    title: tr("Gen-UI: Insert Interactive Demo Block"),
     icon: "Sparkles",
     keywords: ["genui", "demo", "ui"],
     context: "agent",
@@ -160,7 +172,7 @@ export default function contribute(client: PluginClientContext) {
 
   client.addCommandCenterItem({
     id: "open-settings",
-    title: "Gen-UI: Open Settings",
+    title: tr("Gen-UI: Open Settings"),
     icon: "Settings",
     keywords: ["genui", "settings", "web lookups"],
     context: "global",
@@ -170,6 +182,7 @@ export default function contribute(client: PluginClientContext) {
   });
 
   return () => {
+    stopFollowingLanguage();
     removeQueuePills();
   };
 }

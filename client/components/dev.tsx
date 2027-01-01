@@ -1,3 +1,4 @@
+import { tr, trn } from "../../shared/i18n";
 import { Icon, copyText as copyToClipboard, useToast } from "@getpaseo/plugin/client/react-native";
 import { ExternalLink } from "@getpaseo/plugin/client/ui";
 import { ScrollView } from "../host-scroll";
@@ -98,7 +99,7 @@ export function Logs({ props }: { props: Props }) {
             </Text>
           ) : (
             <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
-              {output.lines.length} lines
+              {trn(output.lines.length, "{n} line", "{n} lines")}
             </Text>
           )}
           {exit !== null ? (
@@ -109,7 +110,7 @@ export function Logs({ props }: { props: Props }) {
                 fontWeight: "600",
               }}
             >
-              exit {exit}
+              {tr("exit {code}", { code: exit })}
             </Text>
           ) : null}
         </View>
@@ -141,7 +142,7 @@ export function Logs({ props }: { props: Props }) {
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Filter logs…"
+          placeholder={tr("Filter logs…")}
           placeholderTextColor={theme.colors.foregroundMuted}
           style={{
             color: theme.colors.foreground,
@@ -266,7 +267,7 @@ export function Findings({ props }: { props: Props }) {
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
-            {title ?? `${report.findings.length} finding${report.findings.length === 1 ? "" : "s"}`}
+            {title ?? trn(report.findings.length, "{n} finding", "{n} findings")}
           </Text>
           {counts.length ? (
             <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>{counts.map((c) => c.text).join(" · ")}</Text>
@@ -286,7 +287,7 @@ export function Findings({ props }: { props: Props }) {
             }}
           >
             <Text style={{ color: theme.colors.accentForeground, fontSize: 11.5, fontWeight: "600" }}>
-              Fix all
+              {tr("Fix all")}
             </Text>
           </Pressable>
         ) : null}
@@ -318,7 +319,7 @@ export function Findings({ props }: { props: Props }) {
                 {shown.title}
               </Text>
               <Text style={{ color: sevColor, fontSize: 11, fontWeight: "700", textTransform: "uppercase" }}>
-                {severityLabel(item.severity, report.scale)}
+                {tr(severityLabel(item.severity, report.scale))}
               </Text>
             </View>
             {loc ? (
@@ -370,7 +371,7 @@ export function Findings({ props }: { props: Props }) {
                 }}
               >
                 <Text style={{ color: theme.colors.foreground, fontSize: 11.5, fontWeight: "500" }}>
-                  Fix this
+                  {tr("Fix this")}
                 </Text>
               </Pressable> : undefined,
             )}
@@ -394,7 +395,7 @@ export function Coverage({ props }: { props: Props }) {
       {totalPct !== null ? (
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
-            Total {report.unit} coverage
+            {tr("Total {unit} coverage", { unit: tr(report.unit) })}
           </Text>
           <Text
             style={{
@@ -439,7 +440,7 @@ export function Coverage({ props }: { props: Props }) {
               </View>
               {file.uncovered && file.uncovered.length > 0 ? (
                 <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11, fontFamily: monoFont }}>
-                  Uncovered lines: {file.uncovered.slice(0, 6).map(rangeLabel).join(", ")}
+                  {tr("Uncovered lines: {ranges}", { ranges: file.uncovered.slice(0, 6).map(rangeLabel).join(", ") })}
                 </Text>
               ) : null}
             </View>
@@ -462,7 +463,7 @@ export function Dependencies({ props }: { props: Props }) {
       {report.vulnerable.length > 0 ? (
         <View style={{ gap: 6 }}>
           <Text style={{ color: theme.colors.statusDanger, fontSize: 12.5, fontWeight: "600" }}>
-            Vulnerabilities ({report.vulnerable.length})
+            {tr("Vulnerabilities ({n})", { n: report.vulnerable.length })}
           </Text>
           {report.vulnerable.map((v, idx) => (
             <View
@@ -481,7 +482,7 @@ export function Dependencies({ props }: { props: Props }) {
                   {v.name}
                 </Text>
                 <Text style={{ color: theme.colors.statusDanger, fontSize: 11, fontWeight: "700" }}>
-                  {v.severity}
+                  {tr(v.severity)}
                 </Text>
               </View>
               {v.advisories[0]?.title ? (
@@ -496,7 +497,7 @@ export function Dependencies({ props }: { props: Props }) {
       {groups.map((group) => (
         <View key={group.key} style={{ gap: 4 }}>
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5, fontWeight: "600", textTransform: "uppercase" }}>
-            {group.key} updates ({group.packages.length})
+            {tr("{group} updates ({n})", { group: tr(group.key), n: group.packages.length })}
           </Text>
           <View
             style={{
@@ -552,7 +553,7 @@ export function Pipeline({ props }: { props: Props }) {
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
-          {run.title ?? run.name ?? "Pipeline"}
+          {run.title ?? run.name ?? tr("Pipeline")}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 11.5 }}>
           {jobCountsText(run.counts)}
@@ -691,7 +692,7 @@ export function Benchmark({ props }: { props: Props }) {
                 <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>{run.name}</Text>
                 <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12, fontFamily: monoFont }}>
                   {formatAmount(run.mean, report.unit)}{" "}
-                  {run.ratio > 1 ? `(${formatRatio(run.ratio, run.ratioStddev)}×)` : "(fastest)"}
+                  {run.ratio > 1 ? `(${formatRatio(run.ratio, run.ratioStddev)}×)` : tr("(fastest)")}
                 </Text>
               </View>
             ))}
@@ -802,7 +803,7 @@ export function Treemap({ props }: { props: Props }) {
           {crumbs.map((c, idx) => (
             <Pressable key={c.path} onPress={() => setFocusPath(c.path)}>
               <Text style={{ color: theme.colors.accent, fontSize: 12 }}>
-                {c.name || "root"}
+                {c.name || tr("root")}
                 {idx < crumbs.length - 1 ? " / " : ""}
               </Text>
             </Pressable>
@@ -873,7 +874,7 @@ export function Tests({ props }: { props: Props }) {
     >
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: "600" }}>
-          {title ?? "Test results"}
+          {title ?? tr("Test results")}
         </Text>
         <Text style={{ color: theme.colors.foregroundMuted, fontSize: 12 }}>
           {countsText(run.counts)}
@@ -971,8 +972,8 @@ export function Json({ props }: { props: Props }) {
         <Pressable
           onPress={() => {
             void copyToClipboard(formatJsonCopy(root)).then(
-              () => toast.show("Copied JSON", { variant: "success" }),
-              () => toast.error("Could not copy"),
+              () => toast.show(tr("Copied JSON"), { variant: "success" }),
+              () => toast.error(tr("Could not copy")),
             );
           }}
         >
@@ -991,7 +992,7 @@ export function Json({ props }: { props: Props }) {
                   fontSize: 11.5,
                 }}
               >
-                … {row.remaining} more
+                {tr("… {n} more", { n: row.remaining })}
               </Text>
             );
           }

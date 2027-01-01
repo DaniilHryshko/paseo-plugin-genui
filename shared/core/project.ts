@@ -3,6 +3,7 @@
 // with, which the renderer and the markdown fallback both read, and the pure
 // helpers they share. Nothing here talks to BB; project/source.ts does.
 // Environments' own shapes are in environments.ts.
+import { formatDate, tr, trn } from "../i18n";
 import type { EnvironmentsView } from "./environments";
 import type { LastMessage, PendingAsk } from "./thread-activity";
 
@@ -357,13 +358,13 @@ export type ProjectResult = ChangesResult | CommitsResult | PullRequestResult | 
 export function scopeLabel(scope: ChangesScope): string {
   switch (scope.kind) {
     case "branch": {
-      const name = scope.branch ?? (scope.head === null ? "HEAD" : `detached ${scope.head}`);
-      return scope.onBase ? `${name}, uncommitted` : `${name} vs ${scope.base}, incl. uncommitted`;
+      const name = scope.branch ?? (scope.head === null ? "HEAD" : tr("detached {sha}", { sha: scope.head }));
+      return scope.onBase ? tr("{branch}, uncommitted", { branch: name }) : tr("{branch} vs {base}, incl. uncommitted", { branch: name, base: scope.base });
     }
     case "uncommitted":
-      return scope.unborn ? "uncommitted, no commits yet" : "uncommitted";
+      return scope.unborn ? tr("uncommitted, no commits yet") : tr("uncommitted");
     case "commit":
-      return `commit ${scope.sha.slice(0, 7)}`;
+      return tr("commit {sha}", { sha: scope.sha.slice(0, 7) });
   }
 }
 
@@ -415,24 +416,24 @@ export const RUNNING: Record<ThreadDisplayStatus, boolean> = {
 };
 
 export function threadStatusLabel(thread: Pick<ThreadInfo, "status" | "needsInput" | "archived">): string {
-  if (thread.needsInput) return "Needs input";
+  if (thread.needsInput) return tr("Needs input");
   switch (thread.status) {
     case "active":
-      return "Running";
+      return tr("Running");
     case "error":
-      return "Failed";
+      return tr("Failed");
     case "idle":
-      return thread.archived ? "Archived" : "Idle";
+      return thread.archived ? tr("Archived") : tr("Idle");
     case "pending":
-      return "Queued";
+      return tr("Queued");
     case "provisioning":
-      return "Preparing";
+      return tr("Preparing");
     case "starting":
-      return "Starting";
+      return tr("Starting");
     case "stopping":
-      return "Stopping";
+      return tr("Stopping");
     case "waiting-for-host":
-      return "Waiting for machine";
+      return tr("Waiting for machine");
   }
 }
 
@@ -486,9 +487,9 @@ export const ATTENTION_LABEL: Record<PullRequestAttention, string | null> = {
 /** "2 failed · 5 passed · 1 running", only the counts that aren't zero. */
 export function checkCounts(checks: PullRequestInfo["checks"]): string {
   return [
-    checks.failed > 0 ? `${checks.failed} failed` : "",
-    checks.passed > 0 ? `${checks.passed} passed` : "",
-    checks.pending > 0 ? `${checks.pending} running` : "",
+    checks.failed > 0 ? tr("{n} failed", { n: checks.failed }) : "",
+    checks.passed > 0 ? tr("{n} passed", { n: checks.passed }) : "",
+    checks.pending > 0 ? tr("{n} running", { n: checks.pending }) : "",
   ]
     .filter((part) => part !== "")
     .join(" · ");
@@ -503,17 +504,17 @@ export function pullRequestSettling(pullRequest: PullRequestInfo): boolean {
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
-const SHORT_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
-const LONG_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+const SHORT_DATE = { month: "short", day: "numeric" } as const;
+const LONG_DATE = { month: "short", day: "numeric", year: "numeric" } as const;
 
 /** "just now", "5 min ago", "3 h ago", "yesterday", "4 days ago", then the date. */
 export function relativeTime(at: number, now: number): string {
   const elapsed = now - at;
-  if (elapsed < MINUTE) return "just now";
-  if (elapsed < HOUR) return `${Math.floor(elapsed / MINUTE)} min ago`;
-  if (elapsed < DAY) return `${Math.floor(elapsed / HOUR)} h ago`;
-  if (elapsed < 2 * DAY) return "yesterday";
-  if (elapsed < 7 * DAY) return `${Math.floor(elapsed / DAY)} days ago`;
+  if (elapsed < MINUTE) return tr("just now");
+  if (elapsed < HOUR) return tr("{n} min ago", { n: Math.floor(elapsed / MINUTE) });
+  if (elapsed < DAY) return tr("{n} h ago", { n: Math.floor(elapsed / HOUR) });
+  if (elapsed < 2 * DAY) return tr("yesterday");
+  if (elapsed < 7 * DAY) return trn(Math.floor(elapsed / DAY), "{n} day ago", "{n} days ago");
   const date = new Date(at);
-  return (date.getFullYear() === new Date(now).getFullYear() ? SHORT_DATE : LONG_DATE).format(date);
+  return formatDate(date, date.getFullYear() === new Date(now).getFullYear() ? SHORT_DATE : LONG_DATE);
 }

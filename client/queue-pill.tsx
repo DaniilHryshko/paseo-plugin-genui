@@ -1,5 +1,6 @@
 // A composer pill per chat whose reply queue has items: open it to review the
 // queued parts, then send them or clear them.
+import { tr } from "../shared/i18n";
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import type { PluginButtonContentProps, PluginButtonRegistration } from "@getpaseo/plugin/client";
 import { Icon } from "@getpaseo/plugin/client/react-native";
@@ -14,7 +15,7 @@ export function registerQueuePills(client: PluginClientContext): () => void {
   const pills = new Map<string, PluginButtonRegistration>();
   const pending = new Set<string>();
 
-  const label = (count: number) => `${count} queued`;
+  const label = (count: number) => tr("{n} queued", { n: count });
 
   const sync = () => {
     for (const agentId of knownQueueAgents()) {
@@ -46,7 +47,7 @@ export function registerQueuePills(client: PluginClientContext): () => void {
         workspaceId,
         agentId,
         button: {
-          title: "Queued reply",
+          title: tr("Queued reply"),
           label: label(count),
           icon: "MessageSquare",
           behavior: {
@@ -88,7 +89,7 @@ function QueuePopover({
       {queue.map((item) => (
         <View key={item.id} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
           <Text style={{ color: theme.colors.foreground, fontSize: 12.5, flex: 1 }}>{item.text}</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Remove" hitSlop={10} onPress={() => setQueued(agentId, item.id, null)}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tr("Remove")} hitSlop={10} onPress={() => setQueued(agentId, item.id, null)}>
             <Icon name="Trash2" size={13} color={theme.colors.foregroundMuted} />
           </Pressable>
         </View>
@@ -105,7 +106,7 @@ function QueuePopover({
           }}
           style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: theme.colors.accent }}
         >
-          <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>Send now</Text>
+          <Text style={{ color: theme.colors.accentForeground, fontSize: 12.5, fontWeight: "600" }}>{tr("Send now")}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -122,7 +123,7 @@ function QueuePopover({
             borderColor: theme.colors.border,
           }}
         >
-          <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>Clear</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: 12.5, fontWeight: "600" }}>{tr("Clear")}</Text>
         </Pressable>
       </View>
       </View>

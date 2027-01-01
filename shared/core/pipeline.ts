@@ -4,6 +4,7 @@
 // name,state,bucket,link,startedAt,completedAt,workflow`, and a hand-written
 // list of stages `{name, status, duration?, url?, jobs?: [{name, status,
 // duration?, url?, steps?}]}`. Pure: no React, no DOM.
+import { tr } from "../i18n";
 import type { Value } from "./types";
 
 export type PipelineStatus = "failure" | "in_progress" | "queued" | "cancelled" | "success" | "neutral" | "skipped";
@@ -648,8 +649,8 @@ export const COUNT_WORD: Record<PipelineStatus, string> = {
 
 /** "1 failed, 7 passed, 1 skipped": attention order, zero counts left out. */
 export function jobCountsText(counts: Readonly<Record<PipelineStatus, number>>, separator = ", "): string {
-  const parts = STATUS_ORDER.filter((status) => counts[status] > 0).map((status) => `${counts[status]} ${COUNT_WORD[status]}`);
-  return parts.length === 0 ? "no jobs" : parts.join(separator);
+  const parts = STATUS_ORDER.filter((status) => counts[status] > 0).map((status) => tr(`{n} ${COUNT_WORD[status]}`, { n: counts[status] }));
+  return parts.length === 0 ? tr("no jobs") : parts.join(separator);
 }
 
 /** The jobs that failed, each with its first failed step. */
