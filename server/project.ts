@@ -43,6 +43,10 @@ function failure(reason: ProjectFailure["reason"], message: string): ProjectFail
   return { ok: false, reason, message };
 }
 
+function noFolder(what: string): ProjectFailure {
+  return failure("no-environment", `Paseo could not tell which folder this chat works in, so its ${what} can't be read`);
+}
+
 async function runGit(
   cwd: string,
   args: readonly string[],
@@ -457,7 +461,7 @@ export async function readProjectChanges(
   if (isSyntheticGalleryAgent(agentId)) return demoChanges(target, filter);
 
   const cwd = await resolveAgentCwd(paseo, agentId);
-  if (!cwd) return demoChanges(target, filter);
+  if (!cwd) return noFolder("changes");
 
   const gitInfo = await detectGitBranches(cwd);
   if (!gitInfo.ok) return gitInfo;
@@ -592,7 +596,7 @@ export async function readProjectPatches(
 export async function readProjectCommits(paseo: PaseoApi, agentId: string): Promise<CommitsResult> {
   if (isSyntheticGalleryAgent(agentId)) return demoCommits();
   const cwd = await resolveAgentCwd(paseo, agentId);
-  if (!cwd) return demoCommits();
+  if (!cwd) return noFolder("commits");
 
   const gitInfo = await detectGitBranches(cwd);
   if (!gitInfo.ok) return gitInfo;
@@ -652,7 +656,7 @@ export async function readProjectPullRequest(
   const cwd = await resolveAgentCwd(paseo, agentId);
   // A target that names its repository needs no checkout: gh reads it from anywhere.
   const named = target.kind === "number" && target.repo !== null;
-  if (!cwd && target.kind === "branch") return demoPullRequest();
+  if (!cwd && target.kind === "branch") return noFolder("pull request");
   if (!cwd && target.kind === "number" && target.repo === null) {
     const number = target.number;
     return failure(
@@ -880,10 +884,8 @@ export async function readProjectEnvironments(
     ]);
     const ownAgent = agentsRes.entries.find((e) => e.agent.id === agentId)?.agent ?? null;
     const ownWorkspace =
-      workspacesRes.entries.find((w) => w.id === ownAgent?.workspaceId) ??
-      workspacesRes.entries[0] ??
-      null;
-    if (!ownWorkspace) return demoEnvironments();
+      workspacesRes.entries.find((w) => w.id === ownAgent?.workspaceId) ?? null;
+    if (!ownWorkspace) return failure("no-environment", "This chat has no project, so there are no worktrees to show");
 
     const projectWorkspaces = workspacesRes.entries.filter(
       (w) => w.projectId === ownWorkspace.projectId,

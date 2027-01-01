@@ -323,13 +323,30 @@ function filePath(path: string, cwd?: string): string | null {
   return root + parts.join(separator);
 }
 
+const STORAGE_PREFIX = /^\$(?:BB|PASEO)_THREAD_STORAGE[\\/]/;
+
+/**
+ * A thread storage path as an absolute one, the folder `agentStorageDir` uses on the host. On
+ * Windows that folder is on the daemon's drive, which the client takes to be the workspace's.
+ */
+function storagePath(requested: string, agent?: { id?: string; cwd: string } | null): string {
+  const prefix = STORAGE_PREFIX.exec(requested)?.[0];
+  if (prefix === undefined) return requested;
+  const parts = requested.slice(prefix.length).split(/[\\/]/).filter((part) => part && part !== ".");
+  if (!agent?.id || !parts.length || parts.includes("..")) return "";
+  const drive = /^[a-z]:/i.exec(agent.cwd)?.[0] ?? "";
+  const separator = drive ? "\\" : "/";
+  const folder = ["tmp", "opencode", "genui-storage", agent.id.replace(/[^A-Za-z0-9._-]/g, "_")];
+  return drive + separator + [...folder, ...parts].join(separator);
+}
+
 export function openWorkspaceFile(
   requested: string,
   line?: number,
-  agent?: { cwd: string; workspaceId: string } | null,
+  agent?: { id?: string; cwd: string; workspaceId: string } | null,
   workspaceLayout?: WorkspaceLayout,
 ): boolean {
-  const path = filePath(requested, agent?.cwd);
+  const path = filePath(storagePath(requested, agent), agent?.cwd);
   if (!path) return false;
   if (workspaceLayout) {
     if (!agent?.workspaceId) return false;

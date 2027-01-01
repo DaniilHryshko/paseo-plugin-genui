@@ -573,14 +573,14 @@ export function TimelineBlockItem({
   const openFile = useCallback(
     (path: string, line?: number) => {
       try {
-        if (openWorkspaceFile(path, line, agent, workspaceLayout)) return true;
+        if (openWorkspaceFile(path, line, agent && { ...agent, id: agentId }, workspaceLayout)) return true;
         toast.error("Could not open the file. Check the path and workspace.");
       } catch (error) {
         toast.error(error instanceof Error ? error.message : "Could not open the file.");
       }
       return false;
     },
-    [agent, workspaceLayout, toast],
+    [agent, agentId, workspaceLayout, toast],
   );
   const { language, code, complete, fenceIndex, messageId } = item.data;
   const stateKey = `paseo.genui:${agentId}:${messageId ?? timestamp.getTime()}:${fenceIndex}`;

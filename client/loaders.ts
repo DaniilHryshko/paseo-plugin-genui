@@ -47,6 +47,8 @@ interface Loaders {
 
 const LOADED_CACHE = new Map<string, LoadedData>();
 const MAX_LOADED = 200;
+/** When a failed load is tried again: the agent may still be writing the file. */
+const RETRY_DELAYS_MS = [2_000, 10_000, 30_000];
 
 function rememberLoaded(key: string, loaded: LoadedData): void {
   if (!loaded.ok) return;
@@ -106,24 +108,32 @@ export function useLoadedData(scope: FileScope, program: Program | null): Readon
 
   useEffect(() => {
     const requests = JSON.parse(requestsKey) as DataRequest[];
-    const missing = requests.filter((request) => !data.has(dataKey(request)));
+    const missing = requests.filter((request) => data.get(dataKey(request))?.ok !== true);
     if (missing.length === 0) return;
     let live = true;
-    for (const request of missing) {
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const load = (request: DataRequest, attempt: number): void => {
       const key = dataKey(request);
-      loaders.data(request.path, request.raw).then(
-        (loaded) => {
-          rememberLoaded(`${scopeKey}|${key}`, loaded);
-          if (live) setData((previous) => new Map(previous).set(key, loaded));
-        },
-        (cause: unknown) => {
-          const error = cause instanceof Error ? cause.message : String(cause);
-          if (live) setData((previous) => new Map(previous).set(key, { ok: false, error }));
-        },
+      const settle = (loaded: LoadedData): void => {
+        rememberLoaded(`${scopeKey}|${key}`, loaded);
+        if (!live) return;
+        setData((previous) => new Map(previous).set(key, loaded));
+        const delay = RETRY_DELAYS_MS[attempt];
+        if (loaded.ok || delay === undefined) return;
+        const timer = setTimeout(() => {
+          timers.delete(timer);
+          load(request, attempt + 1);
+        }, delay);
+        timers.add(timer);
+      };
+      loaders.data(request.path, request.raw).then(settle, (cause: unknown) =>
+        settle({ ok: false, error: cause instanceof Error ? cause.message : String(cause) }),
       );
-    }
+    };
+    for (const request of missing) load(request, 0);
     return () => {
       live = false;
+      for (const timer of timers) clearTimeout(timer);
     };
   }, [loaders, requestsKey, scopeKey]);
 

@@ -79,6 +79,22 @@ describe("openWorkspaceFile", () => {
     expect(open).toHaveBeenCalledExactlyOnceWith({ panelId: "paseo/file", params: { path } });
   });
 
+  it.each([
+    ["/work/tree", "$BB_THREAD_STORAGE/out/a.md", "/tmp/opencode/genui-storage/agent-1/out/a.md"],
+    ["C:\\repo", "$PASEO_THREAD_STORAGE/a.md", "C:\\tmp\\opencode\\genui-storage\\agent-1\\a.md"],
+  ])("opens a thread storage file from %s", (cwd, file, path) => {
+    const open = vi.fn();
+    expect(openWorkspaceFile(file, undefined, { ...agent, id: "agent-1", cwd }, () => ({ open }))).toBe(true);
+    expect(open).toHaveBeenCalledExactlyOnceWith({ panelId: "paseo/file", params: { path } });
+  });
+
+  it("refuses thread storage paths that climb out or have no agent", () => {
+    const layout = vi.fn();
+    expect(openWorkspaceFile("$BB_THREAD_STORAGE/../x", 1, { ...agent, id: "agent-1" }, layout)).toBe(false);
+    expect(openWorkspaceFile("$BB_THREAD_STORAGE/x", 1, agent, layout)).toBe(false);
+    expect(layout).not.toHaveBeenCalled();
+  });
+
   it("omits invalid source lines instead of sending invalid panel params", () => {
     const open = vi.fn();
     for (const line of [0, -1, Infinity]) {

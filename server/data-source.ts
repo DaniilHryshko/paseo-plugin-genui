@@ -7,6 +7,7 @@ import type { PluginHandlerContext } from "@getpaseo/plugin/server";
 import { collectLoads, compile, parseDataFile, type LoadedData } from "../shared/core";
 import { COMPONENTS, componentSignature, type ComponentName } from "../shared/core/catalog";
 import { imageSize } from "./web/image";
+import { projectlessCwd } from "./workspace-folder";
 
 type PaseoApi = PluginHandlerContext["paseo"];
 
@@ -80,26 +81,26 @@ export function agentStorageDir(agentId: string): string {
   return path.resolve("/tmp/opencode/genui-storage", safeId);
 }
 
-const cwdCache = new Map<string, { at: number; cwd: string | null }>();
+const UNKNOWN_FOLDER =
+  "file not found in thread storage, and Paseo could not tell which folder this chat works in; copy the file to $BB_THREAD_STORAGE to show it";
+
+const cwdCache = new Map<string, { at: number; cwd: string }>();
 const CWD_CACHE_MS = 60_000;
 
 export async function resolveAgentCwd(paseo: PaseoApi, agentId: string): Promise<string | null> {
   const cached = cwdCache.get(agentId);
   if (cached !== undefined && Date.now() - cached.at < CWD_CACHE_MS) return cached.cwd;
+  let cwd: string | null = null;
   try {
     const handle = paseo.agents.ref(agentId);
-    const current = handle.current();
-    if (current?.cwd) {
-      cwdCache.set(agentId, { at: Date.now(), cwd: current.cwd });
-      return current.cwd;
-    }
-    const refreshed = await handle.refresh();
-    const cwd = refreshed?.agent.cwd ?? null;
-    cwdCache.set(agentId, { at: Date.now(), cwd });
-    return cwd;
-  } catch {
-    return null;
+    cwd = handle.current()?.cwd || (await handle.refresh())?.agent.cwd || null;
+  } catch (error) {
+    console.error(`[genui] could not look up agent ${agentId}: ${error instanceof Error ? error.message : String(error)}`);
   }
+  cwd ??= await projectlessCwd(agentId);
+  // A miss is not kept: the next load asks again.
+  if (cwd !== null) cwdCache.set(agentId, { at: Date.now(), cwd });
+  return cwd;
 }
 
 interface Attempt {
@@ -200,6 +201,7 @@ async function readAgentFile(
     root !== null && contains(root, target) ? [{ root, target }] : [];
 
   let attempts: Attempt[];
+  let folderUnknown = false;
   if (requested.startsWith(BB_STORAGE_PREFIX)) {
     const rel = requested.slice(BB_STORAGE_PREFIX.length);
     attempts = inside(storageRoot, path.resolve(storageRoot, rel));
@@ -212,6 +214,7 @@ async function readAgentFile(
     if (attempts.length === 0) attempts = tempAttempts(target);
     if (attempts.length === 0) attempts = extraRoots.flatMap((root) => inside(root, target)).slice(0, 1);
   } else {
+    folderUnknown = workspaceCwd === null;
     attempts = [
       ...inside(workspaceCwd, workspaceCwd !== null ? path.resolve(workspaceCwd, requested) : ""),
       ...inside(storageRoot, path.resolve(storageRoot, requested)),
@@ -227,7 +230,8 @@ async function readAgentFile(
     const result = await readConfinedFile(attempt.root, attempt.target, requested, maxBytes, AGENT_REFUSAL);
     if (result.ok) return result;
     if (result.outsideRoot) return { ok: false, error: AGENT_REFUSAL };
-    firstFailure ??= { ok: false, error: result.error };
+    const missing = folderUnknown && result.error === "file not found";
+    firstFailure ??= { ok: false, error: missing ? UNKNOWN_FOLDER : result.error };
   }
   return firstFailure!;
 }
