@@ -1,0 +1,8 @@
+Card("Сервисы", [
+  Grid([
+    Card("API", [Badge("Работает", tone: "good"), Text("p95 120 мс")]),
+    Card("Обработчик", [Badge("С перебоями", tone: "warn"), Text("В очереди 4,2 тыс.")]),
+    Card("Поиск", [Badge("Работает", tone: "good"), Text("p95 40 мс")]),
+    Card("Оплата", [Badge("Не работает", tone: "bad"), Text("С 09:12")])
+  ], columns: 2)
+])

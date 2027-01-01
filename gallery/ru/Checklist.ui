@@ -1,0 +1,6 @@
+$done = ["Резервные копии"]
+items = ["Резервные копии", "Миграции", "Переключатели функций", "Список изменений"]
+Card("Проверка перед релизом", [
+  Checklist($done, items),
+  Progress($done.length, max: items.length, label: "Готово", tone: $done.length == items.length ? "good" : "info")
+])

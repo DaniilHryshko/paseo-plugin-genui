@@ -1,0 +1,7 @@
+$budget = 1200
+$months = 6
+Card("Накопить на цель", [
+  Slider($budget, 100, 5000, 100, label: "Откладывать в месяц (€)"),
+  Slider($months, 1, 24, label: "Месяцев"),
+  Metric("Накопится", "€" + fmt($budget * $months), tone: "good")
+])

@@ -1,0 +1,10 @@
+Card("Палитра Orbit", [
+  Swatches([
+    {value: "#0B1020", name: "Ночь"},
+    {value: "#1E3A8A", name: "Тёмно-синий"},
+    {value: "#38BDF8", name: "Небо"},
+    {value: "#A7F3D0", name: "Зелёный Orbit"},
+    {value: "#F9A8D4", name: "Лепесток"},
+    {value: "#FFFFFF", name: "Снег"}
+  ], label: "Нажмите на цвет, чтобы скопировать")
+])

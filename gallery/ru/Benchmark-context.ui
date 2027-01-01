@@ -1,0 +1,8 @@
+Benchmark([
+  {name: "Показанные FPS, повторное использование буфера выкл → вкл", before: 112.583, after: 114.88, unit: "fps", better: "higher", context: {device: "iPhone", thermal: "норма", workload: "повтор, такты 147–347", build: "та же сборка"}},
+  {name: "Интервал показа p99, повторное использование буфера выкл → вкл", before: 16.67, after: 16.67, unit: "ms", context: {device: "iPhone", thermal: "норма", workload: "повтор, такты 147–347", build: "та же сборка"}},
+  {name: "FPS отрисовки, запрос 60 → 120 Гц", before: [58.19, 58.04], after: [70.13, 67.9], unit: "fps", better: "higher", varies: "display", context: {device: "iPhone", workload: "одинаковый повтор"}, contextBefore: {display: "60 Hz"}, contextAfter: {display: "120 Hz"}},
+  {name: "Время кадра p95, запрос 60 → 120 Гц", before: [18.43, 18.49], after: [22.36, 25.01], unit: "ms", varies: "display", context: {device: "iPhone", workload: "одинаковый повтор"}, contextBefore: {display: "60 Hz"}, contextAfter: {display: "120 Hz"}},
+  {name: "Итоговые FPS, архив шейдеров выкл → вкл", before: 45.464, after: 48.849, unit: "fps", better: "higher", varies: "archive", context: {device: "iPhone", workload: "живой матч 2 мин, 7 ботов"}, contextBefore: {archive: "выкл", thermal: "всё время сильный нагрев"}, contextAfter: {archive: "вкл, прогрет", thermal: "средний → сильный"}},
+  {name: "Показанные FPS, прошлый отчёт → то, что вы видели", before: 113.16, after: 72.9, unit: "fps", better: "higher", context: {device: "iPhone", workload: "повтор 30 с"}, contextBefore: {build: "сборка с подготовкой ресурсов", thermal: "норма", display: "запрошено 120 Hz"}, contextAfter: {build: "сборка со счётчиком FPS", thermal: "средний / сильный"}}
+])

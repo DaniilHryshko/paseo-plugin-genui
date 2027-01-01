@@ -1,0 +1,14 @@
+Card("Португальская выпечка, которую стоит попробовать", [
+  Gallery([
+    {query: "pastel de nata", caption: "Паштел-де-ната"},
+    {query: "bola de berlim", caption: "Бола-де-берлин"},
+    {query: "travesseiro de Sintra", caption: "Травессейру"},
+    {query: "queijada de Sintra", caption: "Кейжада"},
+    {query: "pão de ló", caption: "Пан-де-ло"},
+    {query: "ovos moles Aveiro", caption: "Овуш-молеш"},
+    {query: "bolo de arroz", caption: "Болу-де-арруш"},
+    {query: "pastel de Tentúgal", caption: "Паштел-де-Тентугал"},
+    {query: "Bolo Rei", caption: "Болу-рей"},
+    {query: "broa de mel", caption: "Броа-де-мел"}
+  ])
+])

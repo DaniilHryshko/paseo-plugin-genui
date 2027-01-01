@@ -1,0 +1,8 @@
+Card("Открытые pull request", [
+  List([
+    {title: "Исправить гонку в очереди загрузок", detail: "#482 · sam · 2 проверки упали", icon: "git-pull-request", tone: "bad", value: Badge("Упал", tone: "bad"), action: Send("Покажи, почему падает #482")},
+    {title: "Тёмная тема на странице настроек", detail: "#479 · maria · готов к ревью", icon: "git-pull-request", tone: "good", value: Badge("Готов", tone: "good"), action: Send("Сделай ревью #479")},
+    {title: "Обновить vitest до 4.1", detail: "#477 · dependabot", icon: "git-pull-request", value: "+12 −9", action: OpenUrl("https://github.com/vitest-dev/vitest/releases")},
+    {title: "Черновик: переписать синхронизацию", detail: "#455 · sam · 3 недели", icon: "edit", tone: "warn", value: "черновик"}
+  ])
+])

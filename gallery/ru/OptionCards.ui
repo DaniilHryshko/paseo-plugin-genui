@@ -1,0 +1,10 @@
+$mood = "луг"
+Card("Выберите настроение главной страницы", [
+  OptionCards($mood, [
+    {value: "небо", title: "Открытое небо", detail: "Спокойно и просторно, есть место для текста", image: "images/option-sky.webp"},
+    {value: "холм", title: "Вершина холма", detail: "Горизонт тихо делит кадр", image: "images/option-hilltop.webp"},
+    {value: "луг", title: "Луг", detail: "Тепло и пёстро, под текст нужна подложка", image: "images/option-meadow.webp"},
+    {value: "цветы", title: "Полевые цветы", detail: "Крупно и игриво", image: "images/option-flowers.webp"}
+  ]),
+  Button("Взять вариант «" + $mood + "»", Send("Возьми для первого экрана картинку «" + $mood + "»"))
+])

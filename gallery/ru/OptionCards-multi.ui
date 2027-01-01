@@ -1,0 +1,10 @@
+$features = ["синхронизация"]
+Card("Что включить в заготовку?", [
+  OptionCards($features, [
+    {value: "вход", title: "Вход", detail: "Ссылки из письма и ключи доступа", icon: "UserRoundPlus"},
+    {value: "синхронизация", title: "Работа без сети", detail: "Данные на устройстве, конфликты сливаются", icon: "ArrowReloadHorizontal"},
+    {value: "поиск", title: "Поиск", detail: "По полному тексту всех заметок", icon: "Search"},
+    {value: "CI", title: "Автопроверки", detail: "Тесты и пробная версия на каждый push", icon: "Workflow"}
+  ], label: "Можно несколько"),
+  Text("Выбрано: " + ($features.length == 0 ? "пока ничего" : $features.join(", ")))
+])

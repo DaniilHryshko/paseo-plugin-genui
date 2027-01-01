@@ -1,0 +1,4 @@
+Card("Файлы, которые нужно изменить", [
+  File("src/worker/waitlist.ts", line: 528),
+  File("src/website/waitlist-api.ts")
+])

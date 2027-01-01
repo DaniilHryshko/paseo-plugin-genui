@@ -1,0 +1,9 @@
+Plan([
+  {title: "Учитывать 429 и Retry-After в safeGet", detail: "Возвращать время ожидания вместо ошибки, не больше 60 с; остальные 4xx остаются ошибками.", files: ["web/net.ts:180"], risk: "medium", estimate: "2h"},
+  {title: "Вместо общего ограничителя — свой для каждого сайта", detail: "Commons 10 в секунду, Photon 1 в секунду (вместо `GEOCODE_SPACING_MS`), карты OSM по 2 сразу.", files: ["web/lookups.ts:48", "web/lookups.ts:27"], risk: "medium", estimate: "3h"},
+  {title: "Пустить через него поиск, адреса и карты", files: ["web/lookups.ts:198", "web/lookups.ts:222", "web/lookups.ts:246"], risk: "low", estimate: "1h"},
+  {title: "Не сохранять ответы 429 в кэш", detail: "Отказ из-за лимита нельзя хранить сутки, как настоящее «не найдено».", files: ["web/cache.ts"], risk: "high", estimate: "1h"},
+  {title: "Показывать «лимит, пробую снова» в Map и ImageSearch", files: ["ui/components/Map.tsx", "ui/components/webMedia.tsx"], risk: "low", estimate: "2h", optional: true},
+  {title: "Тесты: расчёт пауз на поддельных таймерах, разбор Retry-After", files: ["web/web.test.ts"], risk: "low", estimate: "1.5h"},
+  {title: "Описать лимиты в README", files: ["README.md:94"], estimate: "20m"}
+], submit: "Одобрить план", comments: true, editable: true)

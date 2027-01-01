@@ -1,0 +1,10 @@
+Card("Подборка настроения: золотой час", [
+  Gallery([
+    {src: "images/golden-hour.webp", caption: "Наш образец"},
+    {query: "wheat field sunset", caption: "Тёплый свет сзади"},
+    {query: "lavender field Provence", caption: "Мягкий лиловый"},
+    {src: "images/footer-planet.webp", caption: "Рисунок планеты"},
+    {query: "sunflower close up"},
+    {query: "misty morning meadow", caption: "Утренняя дымка"}
+  ])
+])

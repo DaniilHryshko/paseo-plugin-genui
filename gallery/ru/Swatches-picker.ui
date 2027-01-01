@@ -1,0 +1,5 @@
+$accent = "#2563EB"
+Card("Выберите акцентный цвет", [
+  Swatches(["#2563EB", {value: "oklch(0.62 0.17 150)", name: "Лист"}, {value: "rebeccapurple", name: "Фиолетовый"}, {value: "#E11D48", name: "Роза"}, {value: "#F59E0B", name: "Янтарь"}], $accent),
+  Button("Взять этот цвет", Send("Возьми " + $accent + " как акцентный цвет"))
+])

@@ -1,0 +1,4 @@
+Card("Картинка для подвала сайта", [
+  Image("images/golden-hour.webp", alt: "Травянистый холм в золотой час"),
+  Text("Здесь ширина 800 px, оригинал в 3200 px лежит в public/assets/world/.")
+])

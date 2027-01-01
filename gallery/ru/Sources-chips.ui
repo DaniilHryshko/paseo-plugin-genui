@@ -1,0 +1,4 @@
+Card("Размер картинки по соотношению сторон", [
+  Text("Задайте блоку `aspect-ratio` и ширину, высота посчитается сама."),
+  Sources(["https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio", "https://www.w3.org/TR/css-sizing-4/", "https://web.dev/articles/aspect-ratio"])
+])

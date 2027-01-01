@@ -1,0 +1,4 @@
+Card("Перенос данных", [
+  Progress(68, label: "Скопировано строк", tone: "info"),
+  Progress(3, max: 12, label: "Проверено таблиц")
+])

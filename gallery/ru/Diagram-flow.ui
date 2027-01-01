@@ -1,0 +1,16 @@
+Card("Как обрабатывается заявка в лист ожидания", [
+  Diagram(`flowchart TD
+  start((Форма отправлена)) --> guard{С нашего сайта и верна?}
+  guard -->|нет| reject[400 или 403]
+  guard -->|да| turnstile{Проверка на бота пройдена?}
+  turnstile -->|нет| failed[400 turnstile-failed]
+  turnstile -->|да| place[Занять следующее место]
+  place --> counter[(WaitlistCounter)]
+  place --> contacts[(Список рассылки)]
+  contacts --> mail>Приветственное письмо]
+  subgraph worker [Worker]
+    guard
+    turnstile
+    place
+  end`, {counter: "Следующий номер выдаёт один SQL-запрос, поэтому двое никогда не получат одно место.", mail: "Уходит сразу, если хватает дневного лимита, иначе его отправит ежечасная задача."})
+])

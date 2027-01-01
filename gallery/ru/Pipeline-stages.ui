@@ -1,0 +1,13 @@
+Pipeline({name: "Выкладка сайта", branch: "release/2.4", sha: "9f1c2ab", stages: [
+  {name: "Сборка", status: "passed", duration: "1m 12s"},
+  {name: "Тесты", status: "failed", jobs: [
+    {name: "unit", status: "passed", duration: "2m 10s"},
+    {name: "e2e (chromium)", status: "failed", duration: "4m 02s", steps: [
+      {name: "Установка браузеров", status: "passed", duration: "38s"},
+      {name: "Запуск playwright", status: "failed", duration: "3m 20s", message: "3 failed: checkout.spec.ts › pays with a saved card"},
+      {name: "Отправка отчёта", status: "passed", duration: "4s"}
+    ]},
+    {name: "lint", status: "passed", duration: "48s"}
+  ]},
+  {name: "Выкладка", status: "skipped"}
+]})

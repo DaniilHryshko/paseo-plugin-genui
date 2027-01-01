@@ -1,0 +1,11 @@
+Card("Ревью: src/worker/queue.ts", [
+  Findings([
+    {severity: "high", title: "Повтор теряет данные задачи", file: "src/worker/queue.ts", line: 88, detail: "requeue() передаёт только номер", fix: "Передавать и данные"},
+    {severity: "medium", title: "Пауза между повторами не ограничена", file: "src/worker/queue.ts", line: 120, detail: "У зависшей задачи пауза удваивается бесконечно"}
+  ], comments: true, editable: true),
+  Row([
+    Button("Добавить тест", Queue("Добавь тест на потерянные данные задачи")),
+    Button("Пауза не больше 5 мин", Queue("Ограничь паузу пятью минутами"))
+  ]),
+  Row([Other(), Button("Исправить", Send("Исправь найденное выше."), variant: "primary")])
+])

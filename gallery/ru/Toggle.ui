@@ -1,0 +1,5 @@
+$annual = false
+Card("Тариф «Про»", [
+  Toggle($annual, "Платить за год (2 месяца бесплатно)"),
+  Metric("Цена", $annual ? "$240/год" : "$24/мес", tone: "good")
+])

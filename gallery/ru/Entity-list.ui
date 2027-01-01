@@ -1,0 +1,6 @@
+Card("Вокруг Медоу-Хилл", [
+  Entity("Кемпинг «Медоу-Хилл»", kind: "place", image: "images/golden-hour.webp", facts: {"Расстояние": "12 км", "Мест": 40, "Открыт": "с апреля по октябрь", "Душ": "Горячий, бесплатно"}, url: "https://example.com/meadow-hill", note: "Открытые травянистые склоны над долиной, после 22:00 тихо. В августе действуют [правила брони](https://example.com/meadow-hill/rules)."),
+  Entity("Ана Руис", kind: "person", facts: {"Роль": "Смотритель", "Прогулки": "По субботам, 6:00"}, note: "Проводит прогулки на рассвете от ворот кемпинга."),
+  Entity("Велоклуб долины", kind: "org", url: "https://example.com/club", note: "Совместные поездки по выходным, гостям рады."),
+  Entity("Карта троп", kind: "link", url: "https://example.com/trail-map.pdf")
+])

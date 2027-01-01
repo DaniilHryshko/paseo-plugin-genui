@@ -1,0 +1,5 @@
+Card("Среды", [
+  Row([Icon("Cloud", tone: "good"), Text("Боевая: работает")]),
+  Row([Icon("AlertTriangle", tone: "warn"), Text("Тестовая: медленно")]),
+  Row([Icon("X", tone: "bad"), Text("Пробная: не работает")])
+])

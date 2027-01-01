@@ -1,0 +1,4 @@
+Card("Почему упала сборка", [
+  Text("Не прошла проверка типов в **src/api/users.ts**: `email` может быть null."),
+  Details("Полный вывод компилятора", [Code("src/api/users.ts(42,18): error TS2322: Type 'string | null' is not assignable to type 'string'.", language: "text")])
+])

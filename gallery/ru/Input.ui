@@ -1,0 +1,5 @@
+$name = "orbit-web"
+Card("Новый проект", [
+  Input($name, label: "Имя проекта", placeholder: "my-app"),
+  Text("Сайт откроется по адресу **" + $name + ".workers.dev**.")
+])

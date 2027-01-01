@@ -1,0 +1,5 @@
+$launch = "2026-10-27"
+Card("Выберите дату запуска", [
+  DateInput($launch, label: "Запуск"),
+  Button("Назначить на " + $launch, Send("Назначь запуск на " + $launch), variant: "primary")
+])

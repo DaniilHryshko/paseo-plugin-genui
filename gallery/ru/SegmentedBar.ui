@@ -1,0 +1,8 @@
+Card("На что ушла неделя", [
+  SegmentedBar([
+    {label: "Сосредоточенная работа", value: 18},
+    {label: "Встречи", value: 9.5},
+    {label: "Проверка кода", value: 6},
+    {label: "Бумаги", value: 3, tone: "neutral"}
+  ], unit: "ч")
+])

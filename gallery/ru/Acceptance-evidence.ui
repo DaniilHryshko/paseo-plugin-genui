@@ -1,0 +1,9 @@
+Acceptance({title: "Компонент Acceptance, четвёртый круг", criteria: [
+  {name: "Пример рисуется без строк с ошибками", status: "passed", by: "gallery-shot.mjs", method: "Chromium, 1300 px; WebKit в режиме iPhone 15, 393 px, тёмная тема", at: "2026-10-10T02:02:37Z", evidence: [{image: "data/acceptance/shots/gate-light.png", label: "Компьютер, светлая"}, {image: "data/acceptance/shots/gate-phone-dark.png", label: "Телефон, тёмная"}]},
+  {name: "Ячейка открывает доказательство на нужных строках", status: "passed", by: "gallery-shot.mjs", method: "--click по ячейке с раскладкой на паузе", at: "2026-10-10T02:02:37Z", evidence: "data/acceptance/shots/gate-cell-opened.png"},
+  {name: "Слова «готово» от исполнителя проверяются, а не принимаются на веру", status: "passed", by: "vitest", evidence: {path: "data/acceptance/coil-gate.json", line: 3, label: "В результате проверки написано, что всё готово"}},
+  {name: "Тесты логики и запасного вида проходят", status: "passed", by: "vitest", method: "npx vitest run core/acceptance.test.ts core/markdown-a4.test.ts", evidence: {text: " Test Files  2 passed (2)\n      Tests  26 passed (26)", label: "vitest"}},
+  {name: "Экранный диктор называет каждую ячейку", status: "claimed", by: "исполнитель", note: "Каждая ячейка — раскрывающаяся кнопка «критерий · столбец: статус». С VoiceOver не проверялось.", evidence: {url: "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/", label: "WAI-ARIA: раскрывающийся блок"}},
+  {name: "Рисуется в DOM-тесте", status: "no match", method: "npx vitest run -t \"Acceptance renders in a DOM\"", note: "В проекте нет среды для DOM-тестов, поэтому фильтр ничего не нашёл.", evidence: " Test Files  46 skipped (46)\n      Tests  564 skipped (564)"},
+  {name: "Рисуется на настоящем iPhone", status: "not tested", needs: "Открыть галерею на своём iPhone", note: "Проверено только в WebKit с эмуляцией iPhone."}
+]})

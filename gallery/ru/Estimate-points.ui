@@ -1,0 +1,6 @@
+Estimate([
+  {title: "Вход через GitHub", low: 3, likely: 5, high: 8},
+  {title: "Приглашения в команду по почте", low: 2, likely: 3, high: 5},
+  {title: "Страница оплаты (Stripe)", low: 5, likely: 8, high: 13},
+  {title: "Выгрузка журнала действий", low: 8, likely: 5, high: 3}
+], "pts")

@@ -1,0 +1,7 @@
+Card("Панель статуса на трёх снимках", [
+  Compare([
+    {src: "data/compare/status-before.png", label: "Одобрено", meta: {theme: "light", viewport: "760 px"}},
+    {src: "data/compare/status-after.png", label: "Сломалось", meta: {theme: "light", viewport: "760 px"}, note: "Изменено одно значение"},
+    {src: "data/compare/status-rerender.png", label: "Исправлено", meta: {theme: "light", viewport: "760 px"}, note: "Снято заново из одобренного состояния"}
+  ])
+])

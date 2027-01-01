@@ -1,0 +1,4 @@
+Compare([
+  {src: "data/compare/status-before.png", label: "Одобренный вид", meta: {viewport: "760 px", theme: "light", scale: "1x", captured: "2026-10-10"}, note: "Пример Status из галереи"},
+  {src: "data/compare/status-after.png", label: "Эта сборка", meta: {viewport: "760 px", theme: "light", scale: "1x", captured: "2026-10-10"}, note: "Та же панель после одной правки"}
+])

@@ -1,0 +1,5 @@
+rows = Load("data/deploys.json")
+Card("Выкладки", [
+  Chart("bar", rows.map(r => r.day), {"Сайт": rows.map(r => r.web), "Мобильное": rows.map(r => r.mobile)}, stacked: true),
+  Table(["День", "Сайт", "Мобильное"], rows.map(r => [r.day, r.web, r.mobile]))
+])

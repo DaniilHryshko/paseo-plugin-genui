@@ -1,0 +1,8 @@
+$seats = 10
+$plan = "Про"
+price = $plan == "Про" ? 29 : 12
+Card("Расчёт", [
+  Row([Choice($plan, ["Базовый", "Про"]), Slider($seats, 1, 50, label: "Мест")]),
+  Metric("Итого", "$" + fmt(price * $seats), tone: "good"),
+  Button("Берём тариф «" + $plan + "»", Send("Берём тариф «" + $plan + "»"))
+])

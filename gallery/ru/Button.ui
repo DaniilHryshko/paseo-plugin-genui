@@ -1,0 +1,5 @@
+Card("Тесты прошли. Что дальше?", [
+  Button("Открыть PR", Send("Открой PR для этой ветки"), variant: "primary", icon: "GitPullRequest"),
+  Button("Сначала прогнать e2e-тесты", Send("Сначала прогони e2e-тесты"), icon: "Play"),
+  Button("Скопировать имя ветки", Copy("fix/upload-race"), icon: "Copy")
+])

@@ -1,0 +1,8 @@
+Card("Подготовка релиза", [
+  Row([Metric("Сборки", "128", note: "за неделю"), Metric("Сбои", "3", tone: "bad"), Metric("p95", "4,2 с", tone: "good")]),
+  Callout("В **пятницу** релизы останавливаются. Вливайте до полудня четверга.", tone: "warn", title: "Остановка"),
+  Tabs(["Шаги", "Подробности"], [
+    Steps([{title: "Дизайн", status: "done"}, {title: "Разработка", detail: "Сначала API", status: "current"}, {title: "Выпуск", status: "blocked"}]),
+    KeyValue({"Ветка": "feat/catalog", "Ответственный": "Сэм", "Статус": Badge("На проверке", tone: "info")})
+  ])
+])

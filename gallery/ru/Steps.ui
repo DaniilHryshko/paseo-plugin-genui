@@ -1,0 +1,8 @@
+Card("Релиз 3.0", [
+  Steps([
+    {title: "Остановить изменения", detail: "Четверг, полдень", status: "done"},
+    {title: "Проверка", detail: "Основные сценарии на тестовом сервере", status: "current"},
+    {title: "Выпуск", detail: "Ждём проверку App Store", status: "blocked"},
+    {title: "Объявление"}
+  ])
+])

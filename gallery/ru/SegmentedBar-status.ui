@@ -1,0 +1,8 @@
+Card("Прогон тестов #4182", [
+  SegmentedBar([
+    {label: "Прошли", value: 1284, tone: "good"},
+    {label: "Нестабильные", value: 37, tone: "warn"},
+    {label: "Упали", value: 6, tone: "bad"},
+    {label: "Пропущены", value: 2, tone: "neutral"}
+  ])
+])

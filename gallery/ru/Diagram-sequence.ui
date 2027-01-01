@@ -1,0 +1,15 @@
+Card("Вход по ссылке из письма", [
+  Diagram(`sequenceDiagram
+  participant Browser as Браузер
+  participant API
+  participant Mailer as Почта
+  Browser->>API: POST /login {email}
+  API->>Mailer: отправить ссылку (токен, 15 мин)
+  Mailer-->>Browser: письмо со ссылкой
+  Browser->>API: GET /verify?token=…
+  API-->>Browser: cookie сессии`, {
+    Browser: "Не видит токен, пока не придёт письмо; ссылка открывается в новой вкладке.",
+    API: [Text("Хранит только **хеш** токена, поэтому утечка базы никому не даст войти."), Code("const hash = sha256(token)\nawait db.tokens.insert({ hash, email, expires })", "ts")],
+    Mailer: "Отправляет через почтовый сервис. Отказы записываются, повторов нет."
+  })
+])

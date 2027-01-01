@@ -1,0 +1,6 @@
+Card("Трамвай 28 в Лиссабоне", [
+  Row([
+    ImageSearch("Lisbon tram 28", aspect: "tall"),
+    ImageSearch("Alfama Lisbon rooftops", aspect: "square")
+  ])
+])

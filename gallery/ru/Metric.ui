@@ -1,0 +1,3 @@
+Card("Размер сборки", [
+  Row([Metric("JavaScript", "184 КБ", note: "в сжатом виде", tone: "good"), Metric("CSS", "22 КБ"), Metric("Изменение", "−31%", note: "к прошлому релизу", tone: "good")])
+])

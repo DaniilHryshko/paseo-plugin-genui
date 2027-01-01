@@ -1,0 +1,3 @@
+Card("Pull request #482", [
+  KeyValue({"Ветка": "fix/upload-race", "Автор": "sam", "Проверки": Badge("2 упали", tone: "bad"), "Обновлён": "2 часа назад"})
+])

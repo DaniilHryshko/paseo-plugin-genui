@@ -1,0 +1,4 @@
+Card("Ветка влита", [
+  Button("Удалить ветку", Send("Удали ветку"), variant: "destructive", icon: "Trash2"),
+  Button("Оставить", Send("Оставь ветку"), variant: "secondary")
+])

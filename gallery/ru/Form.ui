@@ -1,0 +1,8 @@
+$audience = "Все"
+$channels = []
+$notes = ""
+Card("Сначала несколько вопросов", [Form([
+  Choice($audience, ["Все", "Лист ожидания", "Бета-тестеры"], label: "Кому отправить?"),
+  Checklist($channels, ["Почта", "Push", "В приложении"], label: "По каким каналам?"),
+  TextArea($notes, label: "Что-нибудь ещё?")
+], submit: "Отправить ответы")])

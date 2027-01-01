@@ -1,0 +1,12 @@
+Board([
+  {key: "LCH-31", title: "Страница цен: переключатель «за год» и пометка об НДС", status: "in_progress", priority: "high", labels: ["веб", "оплата"], owner: "Марта Росси", due: "2026-10-14", agentsWorking: 2, detail: "Переключатель между месячным и годовым тарифом; посетителям из ЕС показывать цены с НДС.\n\n- [x] Переключатель\n- [ ] Текст про НДС проверила бухгалтерия"},
+  {key: "LCH-28", title: "Список первых шагов в пустом проекте", status: "in_review", priority: "medium", labels: ["приложение"], owner: "Джон Пак", due: "2026-10-12", url: "https://github.com/get-bb/bb/issues/5268"},
+  {key: "LCH-25", title: "Материалы для прессы: скриншоты 2× в светлой и тёмной теме", status: "in_progress", priority: "medium", labels: ["маркетинг"], owner: "Ана Лима", due: "2026-10-07"},
+  {key: "LCH-33", title: "Страница статуса на status.orbit.example.com", status: "todo", priority: "low", labels: ["серверы"], due: "2026-10-23"},
+  {key: "LCH-34", title: "Нагрузочный тест регистрации при пятикратном трафике", status: "todo", priority: "urgent", labels: ["серверы", "держит запуск"], owner: "Дев Патель", due: "2026-10-16"},
+  {key: "LCH-35", title: "Инструкция на день запуска и график дежурств", status: "todo", priority: "high", owner: "Дев Патель", due: "2026-10-21"},
+  {key: "LCH-29", title: "Письма-приглашения из листа ожидания (3 волны)", status: "blocked", priority: "high", labels: ["почта"], owner: "Марта Росси", due: "2026-10-09", detail: "Ждём DKIM-запись домена отправителя."},
+  {key: "LCH-21", title: "Обновление бренда: логотип, цвета, иконка сайта", status: "done", priority: "medium", labels: ["дизайн"], owner: "Ана Лима"},
+  {key: "LCH-19", title: "Юрист проверил политику конфиденциальности", status: "done", priority: "high", labels: ["право"], owner: "Джон Пак"},
+  {key: "LCH-36", title: "Текст для Product Hunt", status: "backlog", priority: "none", labels: ["маркетинг"]}
+])

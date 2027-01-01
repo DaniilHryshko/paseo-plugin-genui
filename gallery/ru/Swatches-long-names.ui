@@ -1,0 +1,4 @@
+$primary = "#7A9E8E"
+Card("Спокойная палитра для медитации", [
+  Swatches([{value: "#3F5F52", name: "Глубокий (текст, кнопки)"}, {value: "#7A9E8E", name: "Основной"}, {value: "#E8C9A0", name: "Тёплый акцент"}, {value: "#F7F5F0", name: "Фон"}, {value: "#DCE8E2", name: "Мягкий (поверхности)"}, {value: "#2B2F33", name: "Чернила"}], $primary, label: "Основной цвет")
+])

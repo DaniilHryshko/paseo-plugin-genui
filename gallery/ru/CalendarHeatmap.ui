@@ -1,0 +1,4 @@
+days = Load("data/activity.json")
+Card("Активность", [
+  CalendarHeatmap(days, label: "Коммиты за последний год")
+])

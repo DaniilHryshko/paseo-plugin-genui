@@ -1,0 +1,8 @@
+Estimate([
+  {title: "Запросы к серверу: список, статус, PR", low: 1, likely: 1.5, high: 3},
+  {title: "Статус Git и PR подгружаются построчно", low: 1, likely: 2, high: 4},
+  {title: "Экран: строки, живой статус, отставание от main", low: 2, likely: 3, high: 5},
+  {title: "Опрос с паузами, только пока экран виден", low: 0.5, likely: 1, high: 2},
+  {title: "Запасной вид в Markdown и примеры", low: 0.5, likely: 0.5, high: 1},
+  {title: "Удалённые папки и папки без Git", low: 0.5, high: 3}
+], "d")

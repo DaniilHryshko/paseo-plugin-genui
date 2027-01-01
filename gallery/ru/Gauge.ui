@@ -1,0 +1,7 @@
+Card("Состояние сервера", [
+  Grid([
+    Gauge(72, label: "Процессор, %"),
+    Gauge(6.8, max: 8, label: "Память (ГБ)", tone: "warn"),
+    Gauge(99.4, min: 90, max: 100, label: "Доступность, %", tone: "good")
+  ])
+])

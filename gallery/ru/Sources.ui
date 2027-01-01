@@ -1,0 +1,8 @@
+Card("Велофонари в разных странах", [
+  Text("Правила для фонарей в темноте в каждой стране свои; на этих страницах они собраны рядом [1], а британские приведены полностью [2]."),
+  Sources([
+    {url: "https://en.wikipedia.org/wiki/Bicycle_lighting", title: "Велосипедное освещение (англ.)", note: "Обзор правил в нескольких странах"},
+    {url: "https://www.gov.uk/guidance/the-highway-code/rules-for-cyclists-59-to-82", title: "Британские ПДД: правила для велосипедистов 59–82 (англ.)", note: "Правило 60 — фонари и отражатели ночью"},
+    "https://www.cyclinguk.org/article/cycling-guide/lights"
+  ])
+])
