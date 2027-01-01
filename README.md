@@ -1,3 +1,5 @@
+**English** · [Русский](README.ru.md)
+
 # Generative UI for Paseo
 
 **Agents answer with charts, diagrams, maps, plans, and forms rendered inline in the Paseo chat timeline.**
@@ -11,6 +13,17 @@
 ![Interactive Playground in Paseo](assets/screenshot-playground.png)
 
 Ported from [ComicBit/bb-plugin-genui](https://github.com/ComicBit/bb-plugin-genui) (Apache-2.0) to Paseo's native timeline transformer, React Native surface, and daemon RPC architecture.
+
+## This fork
+
+Fork of [anh-chu/paseo-plugin-genui](https://github.com/anh-chu/paseo-plugin-genui) 0.4.1 with these changes:
+
+- The interface is in Russian when the Paseo app is. Diagnostics, the Markdown fallback and messages to agents stay English.
+- `Load`, `Snippet` and `Image` find files by relative path in chats without a project on Paseo 0.23.
+- `Changes`, `Commits`, `PullRequest` and `Environments` say so when the chat's folder is unknown, instead of showing sample data.
+- A failed load is retried after 2, 10 and 30 seconds, and `File` opens `$BB_THREAD_STORAGE` paths.
+
+Install it with `paseo plugin add git:DaniilHryshko/paseo-plugin-genui`. The commands below install the original.
 
 ## Install
 
